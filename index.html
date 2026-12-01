@@ -507,36 +507,53 @@
         ])[1].trim();
         let issue = 'เข้าตรวจสอบแก้ไขเหตุขัดข้อง';
 
-        const titleUpper = title.toUpperCase();
+const titleUpper = title.toUpperCase();
 
-        // PON High Loss
-        if (titleUpper.includes('PON') && titleUpper.includes('HIGH LOSS')) {
-          issue = 'เข้าตรวจสอบ PON High Loss';
-        }
+// Splitter High Loss ต้องตรวจสอบก่อน High Loss ทั่วไป
+if (
+  titleUpper.includes('SPLITTER') &&
+  (
+    titleUpper.includes('HIGH LOSS') ||
+    titleUpper.includes('HIGHLOSS')
+  )
+) {
+  issue = 'เข้าตรวจสอบ Splitter High Loss';
+}
 
-        // High Loss
-        else if (titleUpper.includes('HIGH LOSS')) {
-          issue = 'เข้าตรวจสอบ High Loss';
-        }
+// PON High Loss
+else if (
+  titleUpper.includes('PON') &&
+  (
+    titleUpper.includes('HIGH LOSS') ||
+    titleUpper.includes('HIGHLOSS')
+  )
+) {
+  issue = 'เข้าตรวจสอบ PON High Loss';
+}
 
-        // PON Down
-        else if (titleUpper.includes('PON DOWN')) {
-          issue = 'เข้าตรวจสอบ PON Down';
-        }
+// High Loss ทั่วไป
+else if (
+  titleUpper.includes('HIGH LOSS') ||
+  titleUpper.includes('HIGHLOSS')
+) {
+  issue = 'เข้าตรวจสอบ High Loss';
+}
 
-        // Splitter Down แบบคำติดกัน
-        else if (titleUpper.includes('SPLITTER DOWN')) {
-          issue = 'เข้าตรวจสอบ Splitter Down';
-        }
+// PON Down
+else if (
+  titleUpper.includes('PON') &&
+  titleUpper.includes('DOWN')
+) {
+  issue = 'เข้าตรวจสอบ PON Down';
+}
 
-        // Splitter ... DOWN แบบคำแยกกัน
-        else if (
-          titleUpper.includes('SPLITTER') &&
-          titleUpper.includes('DOWN')
-        ) {
-          issue = 'เข้าตรวจสอบ Splitter Down';
-        }
-
+// Splitter Down
+else if (
+  titleUpper.includes('SPLITTER') &&
+  titleUpper.includes('DOWN')
+) {
+  issue = 'เข้าตรวจสอบ Splitter Down';
+}
         // ตรวจค่า Rx
         const rxMatch = title.match(/Rx\s*[-:]\s*(-?\d+\.?\d*)/i);
 
@@ -564,7 +581,7 @@
 
         const coordMatches = [
           ...title.matchAll(
-            /([A-Z0-9_\/]+)?[\[\(]\s*(-?\d+(?:\.\d+)?)\s*,\s*(-?\d+(?:\.\d+)?)\s*[\]\)]/gi
+            /([A-Z0-9_\/-]+)?[\[\(]\s*(-?\d+(?:\.\d+)?)\s*,\s*(-?\d+(?:\.\d+)?)\s*[\]\)]/gi
           ),
         ];
 
