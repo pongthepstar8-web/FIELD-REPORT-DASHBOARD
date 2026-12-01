@@ -509,39 +509,36 @@
 
 const titleUpper = title.toUpperCase();
 
-// Splitter High Loss ต้องตรวจสอบก่อน High Loss ทั่วไป
-if (
-  titleUpper.includes('SPLITTER') &&
-  (
-    titleUpper.includes('HIGH LOSS') ||
-    titleUpper.includes('HIGHLOSS')
-  )
-) {
+const isSplitter =
+  titleUpper.includes('SPLITTER');
+
+const isPon =
+  titleUpper.includes('PON');
+
+const isHighLoss =
+  titleUpper.includes('HIGH LOSS') ||
+  titleUpper.includes('HIGHLOSS') ||
+  titleUpper.includes('POWERHIGHLOSS') ||
+  titleUpper.includes('ค่า POWER ที่ตู้สูง'.toUpperCase());
+
+// Splitter High Loss
+if (isSplitter && isHighLoss) {
   issue = 'เข้าตรวจสอบ Splitter High Loss';
 }
 
 // PON High Loss
-else if (
-  titleUpper.includes('PON') &&
-  (
-    titleUpper.includes('HIGH LOSS') ||
-    titleUpper.includes('HIGHLOSS')
-  )
-) {
+else if (isPon && isHighLoss) {
   issue = 'เข้าตรวจสอบ PON High Loss';
 }
 
 // High Loss ทั่วไป
-else if (
-  titleUpper.includes('HIGH LOSS') ||
-  titleUpper.includes('HIGHLOSS')
-) {
+else if (isHighLoss) {
   issue = 'เข้าตรวจสอบ High Loss';
 }
 
 // PON Down
 else if (
-  titleUpper.includes('PON') &&
+  isPon &&
   titleUpper.includes('DOWN')
 ) {
   issue = 'เข้าตรวจสอบ PON Down';
@@ -549,22 +546,29 @@ else if (
 
 // Splitter Down
 else if (
-  titleUpper.includes('SPLITTER') &&
+  isSplitter &&
   titleUpper.includes('DOWN')
 ) {
   issue = 'เข้าตรวจสอบ Splitter Down';
 }
+
         // ตรวจค่า Rx
-        const rxMatch = title.match(/Rx\s*[-:]\s*(-?\d+\.?\d*)/i);
+        const rxMatch =
+  title.match(/Rx\s*[-:]\s*(-?\d+\.?\d*)/i);
 
-        if (rxMatch) {
-          const rxValue = parseFloat(rxMatch[1]);
+if (rxMatch) {
+  const rxValue = parseFloat(rxMatch[1]);
 
-          // Rx -29 ลงไป = High Loss
-          if (rxValue <= -29) {
-            issue = 'เข้าตรวจสอบ High Loss';
-          }
-        }
+  if (rxValue <= -29) {
+    if (isSplitter) {
+      issue = 'เข้าตรวจสอบ Splitter High Loss';
+    } else if (isPon) {
+      issue = 'เข้าตรวจสอบ PON High Loss';
+    } else {
+      issue = 'เข้าตรวจสอบ High Loss';
+    }
+  }
+}
         // Start
         const start = (text.match(/Assign Date\s*:\s*(.+)/) || [
           '',
