@@ -124,7 +124,7 @@ function checkFactoryAuth(){
   if(Date.now()-auth.loginTime>expireTime){localStorage.clear();location.replace('https://pongthepstar8-web.github.io/tool-launcher/');return false;}
   return true;
 }
-//checkFactoryAuth();
+checkFactoryAuth();
 
 async function getSiteCoordsFromTitle(title){
   if(!title||SITE_API_URL.includes('PASTE_YOUR'))return[];
@@ -147,7 +147,7 @@ function extractGpsLocations(text){
   const clean=String(text||'').replace(/\r/g,' ');
   const locations=[];
   const seen=new Set();
-  const gpsRegex=/((?:FT|SP)\d+_\d+)\s*(?:[:=]|\()?\s*(-?\d{1,2}(?:\.\d+)?)\s*,\s*(-?\d{1,3}(?:\.\d+)?)\s*\)?/gi;
+  const gpsRegex=/((?:FT|SP)\d+_\d+)\s*(?:[:=]|[\[(])?\s*(-?\d{1,2}(?:\.\d+)?)\s*,\s*(-?\d{1,3}(?:\.\d+)?)\s*[\])]?/gi;
   let match;
   while((match=gpsRegex.exec(clean))!==null){
     const code=match[1].toUpperCase();
@@ -163,26 +163,55 @@ function extractGpsLocations(text){
 
 function getTitleGps(title){
   const direct=extractGpsLocations(title);
-  const keys=new Set(direct.map(item=>coordinateKey(item.lat,item.lng)));
-  const lines=direct.map(item=>`📍 GPS : ${item.siteCode} : ${item.latText},${item.lngText}`);
-  return{lines,keys,names:new Set(direct.map(item=>item.siteCode))};
+  return{
+    direct,
+    lines:direct.map(item=>`📍 GPS : ${item.siteCode} : ${item.latText},${item.lngText}`),
+    keys:new Set(direct.map(item=>coordinateKey(item.lat,item.lng))),
+    names:new Set(direct.map(item=>item.siteCode))
+  };
 }
 
-function mergeGps(titleGps,siteMatches){
-  const lines=[...titleGps.lines];
-  const names=new Set(titleGps.names||[]);
-  siteMatches.forEach(item=>{
+function extractMainSiteCode(title){
+  const match=String(title||'').match(/^\s*(\d{4}_\d{3})(?=-|\b)/);
+  return match?match[1]:'';
+}
+
+function mergeGps(titleGps,siteMatches,title){
+  const lines=[];
+  const usedKeys=new Set();
+  const usedNames=new Set();
+  const mainSiteCode=extractMainSiteCode(title);
+
+  const normalizedApi=(siteMatches||[]).map(item=>{
     const lat=Number(item.lat),lng=Number(item.lng);
-    if(!Number.isFinite(lat)||!Number.isFinite(lng))return;
-    const key=coordinateKey(lat,lng);
     const siteName=String(item.siteName||item.name||'').trim();
-    const code=normalizeGpsCode(siteName)||siteName||'SITE';
-    const nameKey=code.toUpperCase();
-    if(titleGps.keys.has(key)||names.has(nameKey))return;
-    titleGps.keys.add(key);names.add(nameKey);
-    lines.push(`📍 GPS : ${code} : ${lat},${lng}`);
+    const code=normalizeGpsCode(siteName)||siteName||mainSiteCode||'SITE';
+    return{lat,lng,code};
+  }).filter(item=>Number.isFinite(item.lat)&&Number.isFinite(item.lng));
+
+  normalizedApi.sort((a,b)=>{
+    const aMain=a.code.toUpperCase()===mainSiteCode.toUpperCase()?0:1;
+    const bMain=b.code.toUpperCase()===mainSiteCode.toUpperCase()?0:1;
+    return aMain-bMain;
   });
-  return lines.join('\n');
+
+  normalizedApi.forEach(item=>{
+    const key=coordinateKey(item.lat,item.lng);
+    const nameKey=item.code.toUpperCase();
+    if(usedKeys.has(key)||usedNames.has(nameKey))return;
+    usedKeys.add(key);usedNames.add(nameKey);
+    lines.push(`📍 GPS : ${item.code} : ${item.lat},${item.lng}`);
+  });
+
+  (titleGps.direct||[]).forEach(item=>{
+    const key=coordinateKey(item.lat,item.lng);
+    const nameKey=item.siteCode.toUpperCase();
+    if(usedKeys.has(key)||usedNames.has(nameKey))return;
+    usedKeys.add(key);usedNames.add(nameKey);
+    lines.push(`📍 GPS : ${item.siteCode} : ${item.latText},${item.lngText}`);
+  });
+
+  return lines.join('\n\n');
 }
 
 function extractField(text,label,nextLabels){
@@ -204,14 +233,16 @@ async function parseOSP(){
   const hasHighLoss=/\bHIGH\s*LOS(?:S)?\b/i.test(title)||titleUpper.includes('POWERHIGHLOSS');
   const isSplitter=titleUpper.includes('SPLITTER');
   const isPon=titleUpper.includes('PON');
+  const hasWeakSignal=/ค่าสัญญาณอ่อน|สัญญาณอ่อน|ค่าแสงต่ำ/i.test(title)||/POWER\s*(?:ต่ำ|อ่อน)/i.test(title);
+  const hasRequiredSignal=/ต้องการค่าสัญญาณดีกว่า\s*-?\d+(?:\.\d+)?\s*dBm/i.test(title);
   let issue='เข้าตรวจสอบแก้ไขเหตุขัดข้อง';
   if(titleUpper.includes('METRONET')&&hasHighLoss)issue='เข้าตรวจสอบ Metronet High Loss';
   else if(titleUpper.includes('METRONET')&&titleUpper.includes('CRC ERROR'))issue='เข้าตรวจสอบ Metronet CRC Error';
   else if(titleUpper.includes('ERPS')&&titleUpper.includes('LOOP BROKEN'))issue='เข้าตรวจสอบ ERPS Loop Broken';
   else if(titleUpper.includes('LINK DOWN'))issue='เข้าตรวจสอบ Link Down';
-  else if(isSplitter&&(hasHighLoss||titleUpper.includes('ค่า POWER ที่ตู้สูง'.toUpperCase())))issue='เข้าตรวจสอบ Splitter High Loss';
-  else if(isPon&&hasHighLoss)issue='เข้าตรวจสอบ PON High Loss';
-  else if(hasHighLoss)issue='เข้าตรวจสอบ High Loss';
+  else if(isSplitter&&(hasHighLoss||hasWeakSignal||hasRequiredSignal||titleUpper.includes('ค่า POWER ที่ตู้สูง'.toUpperCase())))issue='เข้าตรวจสอบ Splitter High Loss';
+  else if(isPon&&(hasHighLoss||hasWeakSignal))issue='เข้าตรวจสอบ PON High Loss';
+  else if(hasHighLoss||hasWeakSignal)issue='เข้าตรวจสอบ High Loss';
   else if(isPon&&titleUpper.includes('DOWN'))issue='เข้าตรวจสอบ PON Down';
   else if(isSplitter&&titleUpper.includes('DOWN'))issue='เข้าตรวจสอบ Splitter Down';
   const rxMatch=title.match(/Rx\s*[-:]\s*(-?\d+\.?\d*)/i);
@@ -219,7 +250,7 @@ async function parseOSP(){
   const start=(text.match(/Assign Date\s*:\s*(.+)/i)||['',''])[1].trim();
   const finish=(text.match(/To be Finish before\s*:\s*(.+)/i)||['',''])[1].trim();
   const siteMatches=await getSiteCoordsFromTitle(title);
-  const gps=mergeGps(getTitleGps(title),siteMatches);
+  const gps=mergeGps(getTitleGps(title),siteMatches,title);
   const assignTime=new Date().toLocaleString('en-GB',{day:'2-digit',month:'short',year:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false}).replace(',','').replace(/ /g,'-').replace(/-(\d{2}:\d{2})$/,' $1');
   const gpsSection=gps?gps:'📍 GPS : ไม่พบพิกัดใน Title / API';
   const report=`${reportTitle}\nTEAM :: ${team||'[เลือกทีม]'}\n━━━━━━━━━━━━━━━━━━━━━━\nใบงานที่ :: [ระบุ]\nJB ID : ${job}\nTitle : ${title}\nPriority : ${priority}\n${issue}\n${gpsSection}\n*รายละเอียด เช่น แผนที่ Igis จะส่งใน เมนู OSP บน TTSM ครับ\n━━━━━━━━━━━━━━━━━━━━━━\n:: ใบงานเริ่มต้น : ${start}\n:: ใบงานเสร็จสิ้น : ${finish}\n:: จ่ายงาน : ${assignTime}\n:: รับงาน : [ระบุ]\n:: เดินทาง : [ระบุ]\n:: ระยะทาง : [ระบุ] km.\n:: On Site : [ระบุ]\n━━━━━━━━━━━━━━━━━━━━━━\n:: ผล test OTDR : [ระบุ]\n:: รายละเอียดเพิ่มเติม : [ระบุ]\n:: เจอแผล : [ระบุ]\n:: สาเหตุเสีย : [ระบุ]\n:: เริ่มแก้ไข : [ระบุ]\n:: แก้ไขโดย : [ระบุ]\n━━━━━━━━━━━━━━━━━━━━━━\n:: เริ่มตัดต่อหัวที่ 1 :\n:: พิกัดหัวต่อที่ 1 :\n:: เริ่มตัดต่อหัวที่ 2 :\n:: พิกัดหัวต่อที่ 2 :\n:: เริ่มตัดต่อหัวที่ 3 :\n:: พิกัดหัวต่อที่ 3 :\n:: เริ่มตัดต่อหัวที่ 4 :\n:: พิกัดหัวต่อที่ 4 :\n━━━━━━━━━━━━━━━━━━━━━━\n:: ไม่มี Alarm (Done Job) :\n:: โยกคอร์ใช้งาน :\n:: สาเหตุล่าช้า :\n━━━━━━━━━━━━━━━━━━━━━━\n📦 รายการ Material ที่ใช้งาน\nCable ARSS 12 core =\nClosure 12 core = 2\nB-LASHED Cable Support =\nProtective sleeve =\nPVC TAPE =\nPreformed Guy Grip Deadend =\nPreformed (ปีกนก) =\nMachine Bolt 5/8\" x 12\" =\nPatch cord =\nPigtail =\nConnector =`;
