@@ -1,654 +1,405 @@
 <!DOCTYPE html>
 <html lang="th">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Field Report Dashboard</title>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Field Report Dashboard</title>
 
-    <style>
-      * {
-        box-sizing: border-box;
-      }
+  <style>
+    * { box-sizing: border-box; }
 
-      body {
-        margin: 0;
-        min-height: 100vh;
-        font-family: 'Segoe UI', Arial, sans-serif;
-        background: radial-gradient(
-            circle at top left,
-            rgba(13, 110, 253, 0.18),
-            transparent 36%
-          ),
-          linear-gradient(135deg, #eef4ff 0%, #f8fafc 50%, #eef2f7 100%);
-        color: #0f172a;
-        padding: 28px 18px;
-      }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Segoe UI", Arial, sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(13, 110, 253, 0.18), transparent 36%),
+        linear-gradient(135deg, #eef4ff 0%, #f8fafc 50%, #eef2f7 100%);
+      color: #0f172a;
+      padding: 28px 18px;
+    }
 
-      /* Header */
-      .app-header {
-        text-align: center;
-        margin-bottom: 6px;
-        font-size: 38px;
-        font-weight: 900;
-        letter-spacing: 3px;
-        background: linear-gradient(90deg, #0d6efd, #06b6d4, #2563eb);
-        -webkit-background-clip: text;
-        -webkit-text-fill-color: transparent;
-        text-shadow: 0 8px 20px rgba(13, 110, 253, 0.18);
-      }
+    .app-header {
+      text-align: center;
+      margin-bottom: 6px;
+      font-size: 38px;
+      font-weight: 900;
+      letter-spacing: 3px;
+      background: linear-gradient(90deg, #0d6efd, #06b6d4, #2563eb);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 0 8px 20px rgba(13, 110, 253, 0.18);
+    }
 
-      .app-subtitle {
-        text-align: center;
-        color: #64748b;
-        font-weight: 600;
-        margin-bottom: 28px;
-        letter-spacing: 0.3px;
-      }
+    .app-subtitle {
+      text-align: center;
+      color: #64748b;
+      font-weight: 600;
+      margin-bottom: 28px;
+      letter-spacing: 0.3px;
+    }
 
-      /* Tabs */
-      .menu-tabs {
-        display: flex;
-        gap: 14px;
-        max-width: 920px;
-        margin: 0 auto 26px;
-        padding: 7px;
-        background: rgba(255, 255, 255, 0.78);
-        backdrop-filter: blur(10px);
-        border-radius: 24px;
-        box-shadow: 0 14px 38px rgba(15, 23, 42, 0.13);
-      }
+    .menu-tabs {
+      display: flex;
+      gap: 14px;
+      max-width: 920px;
+      margin: 0 auto 26px;
+      padding: 7px;
+      background: rgba(255, 255, 255, 0.78);
+      backdrop-filter: blur(10px);
+      border-radius: 24px;
+      box-shadow: 0 14px 38px rgba(15, 23, 42, 0.13);
+    }
 
-      .tab-btn {
-        flex: 1;
-        height: 68px;
-        border: 1px solid rgba(148, 163, 184, 0.25);
-        border-radius: 19px;
-        background: rgba(255, 255, 255, 0.9);
-        color: #334155;
-        font-size: 20px;
-        font-weight: 850;
-        cursor: pointer;
-        transition: 0.25s ease;
-      }
+    .tab-btn {
+      flex: 1;
+      height: 68px;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      border-radius: 19px;
+      background: rgba(255, 255, 255, 0.9);
+      color: #334155;
+      font-size: 20px;
+      font-weight: 850;
+      cursor: pointer;
+      transition: 0.25s ease;
+    }
 
-      .tab-btn:hover {
-        transform: translateY(-2px);
-        background: #fff;
-        box-shadow: 0 10px 25px rgba(15, 23, 42, 0.13);
-      }
+    .tab-btn:hover {
+      transform: translateY(-2px);
+      background: #fff;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.13);
+    }
 
-      .tab-btn.active {
-        color: #fff;
-        border: none;
-        background: linear-gradient(135deg, #0d6efd, #00c6ff);
-        box-shadow: 0 13px 30px rgba(13, 110, 253, 0.35);
-      }
+    .tab-btn.active {
+      color: #fff;
+      border: none;
+      background: linear-gradient(135deg, #0d6efd, #00c6ff);
+      box-shadow: 0 13px 30px rgba(13, 110, 253, 0.35);
+    }
 
-      /* Page */
-      .page {
-        display: none;
-        animation: fadeIn 0.22s ease;
-      }
+    .page { display: none; animation: fadeIn 0.22s ease; }
+    .page.active { display: block; }
 
-      .page.active {
-        display: block;
-      }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
 
-      @keyframes fadeIn {
-        from {
-          opacity: 0;
-          transform: translateY(8px);
-        }
-        to {
-          opacity: 1;
-          transform: translateY(0);
-        }
-      }
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(203, 213, 225, 0.9);
+      border-radius: 28px;
+      padding: 30px 30px 34px;
+      box-shadow: 0 22px 65px rgba(15, 23, 42, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+    }
 
-      /* Main Card */
-      .container {
-        max-width: 820px;
-        margin: 0 auto;
-        background: rgba(255, 255, 255, 0.94);
-        backdrop-filter: blur(12px);
-        border: 1px solid rgba(203, 213, 225, 0.9);
-        border-radius: 28px;
-        padding: 30px 30px 34px;
-        box-shadow: 0 22px 65px rgba(15, 23, 42, 0.15),
-          inset 0 1px 0 rgba(255, 255, 255, 0.8);
-      }
+    .section-title {
+      text-align: center;
+      margin: 0 0 24px;
+      font-size: 30px;
+      font-weight: 900;
+      color: #0d6efd;
+      letter-spacing: 0.5px;
+    }
 
-      .section-title {
-        text-align: center;
-        margin: 0 0 24px;
-        font-size: 30px;
-        font-weight: 900;
-        color: #0d6efd;
-        letter-spacing: 0.5px;
-      }
+    .field-label {
+      display: block;
+      margin: 12px 0 7px;
+      font-size: 14px;
+      font-weight: 850;
+      color: #334155;
+    }
 
-      .field-label {
-        display: block;
-        margin: 12px 0 7px;
-        font-size: 14px;
-        font-weight: 850;
-        color: #334155;
-      }
+    textarea, select, input {
+      width: 100%;
+      border-radius: 16px;
+      border: 1.5px solid #dbeafe;
+      background: #fff;
+      color: #0f172a;
+      font-size: 15px;
+      line-height: 1.55;
+      transition: 0.2s ease;
+    }
 
-      textarea,
-      select,
-      input {
-        width: 100%;
-        border-radius: 16px;
-        border: 1.5px solid #dbeafe;
-        background: #ffffff;
-        color: #0f172a;
-        font-size: 15px;
-        line-height: 1.55;
-        transition: 0.2s ease;
-      }
+    textarea { padding: 16px; resize: vertical; }
 
-      textarea {
-        padding: 16px;
-        resize: vertical;
-      }
+    select {
+      height: 54px;
+      padding: 0 14px;
+      font-weight: 750;
+      color: #334155;
+      margin-bottom: 12px;
+      cursor: pointer;
+    }
 
-      select {
-        height: 54px;
-        padding: 0 14px;
-        font-weight: 750;
-        color: #334155;
-        margin-bottom: 12px;
-        cursor: pointer;
-      }
+    textarea:focus, select:focus, input:focus {
+      outline: none;
+      border-color: #0d6efd;
+      box-shadow: 0 0 0 4px rgba(13, 110, 253, 0.12);
+    }
 
-      textarea:focus,
-      select:focus,
-      input:focus {
-        outline: none;
-        border-color: #0d6efd;
-        box-shadow: 0 0 0 4px rgba(13, 110, 253, 0.12);
-      }
+    .input-area { min-height: 220px; }
 
-      .input-area {
-        min-height: 220px;
-      }
+    .output-area {
+      min-height: 360px;
+      background: linear-gradient(180deg, #f8fafc, #fff);
+      border: 1.5px solid #cbd5e1;
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 14px;
+      color: #0f172a;
+      box-shadow: inset 0 2px 10px rgba(15, 23, 42, 0.04);
+    }
 
-      .output-area {
-        min-height: 360px;
-        background: linear-gradient(180deg, #f8fafc, #ffffff);
-        border: 1.5px solid #cbd5e1;
-        font-family: Consolas, 'Courier New', monospace;
-        font-size: 14px;
-        color: #0f172a;
-        box-shadow: inset 0 2px 10px rgba(15, 23, 42, 0.04);
-      }
+    .top-btn-group {
+      display: grid;
+      grid-template-columns: 1fr 1fr 120px;
+      gap: 12px;
+      margin: 16px 0 20px;
+    }
 
-      /* Buttons */
-      .top-btn-group {
-        display: grid;
-        grid-template-columns: 1fr 1fr 120px;
-        gap: 12px;
-        margin: 16px 0 20px;
-      }
+    .btn-top {
+      height: 56px;
+      padding: 0 14px;
+      border-radius: 16px;
+      border: none;
+      color: #fff;
+      font-size: 16px;
+      font-weight: 850;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: 0.22s ease;
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.16);
+    }
 
-      .btn-top {
-        height: 56px;
-        padding: 0 14px;
-        border-radius: 16px;
-        border: none;
-        color: white;
-        font-size: 16px;
-        font-weight: 850;
-        cursor: pointer;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        gap: 8px;
-        transition: 0.22s ease;
-        box-shadow: 0 10px 24px rgba(15, 23, 42, 0.16);
-      }
+    .btn-primary { background: linear-gradient(135deg, #0d6efd, #00b4ff); }
+    .btn-success { background: linear-gradient(135deg, #16a34a, #4ade80); }
+    .btn-danger { background: linear-gradient(135deg, #ef4444, #fb7185); }
 
-      .btn-primary {
-        background: linear-gradient(135deg, #0d6efd, #00b4ff);
-      }
+    .btn-top:hover {
+      transform: translateY(-3px);
+      filter: brightness(1.04);
+      box-shadow: 0 15px 32px rgba(15, 23, 42, 0.22);
+    }
 
-      .btn-success {
-        background: linear-gradient(135deg, #16a34a, #4ade80);
-      }
+    .btn-top:active { transform: scale(0.97); }
 
-      .btn-danger {
-        background: linear-gradient(135deg, #ef4444, #fb7185);
-      }
+    .footer {
+      text-align: center;
+      margin-top: 22px;
+      color: #94a3b8;
+      font-size: 13px;
+      font-weight: 600;
+    }
 
-      .btn-top:hover {
-        transform: translateY(-3px);
-        filter: brightness(1.04);
-        box-shadow: 0 15px 32px rgba(15, 23, 42, 0.22);
-      }
+    @media (max-width: 720px) {
+      body { padding: 18px 10px; }
+      .app-header { font-size: 27px; letter-spacing: 1.5px; }
+      .app-subtitle { font-size: 13px; }
+      .menu-tabs { flex-direction: column; max-width: 100%; }
+      .tab-btn { height: 58px; font-size: 18px; }
+      .container { padding: 22px 16px 26px; border-radius: 22px; }
+      .section-title { font-size: 25px; }
+      .top-btn-group { grid-template-columns: 1fr; }
+      .input-area { min-height: 180px; }
+      .output-area { min-height: 280px; }
+    }
+  </style>
+</head>
 
-      .btn-top:active {
-        transform: scale(0.97);
-      }
+<body>
+  <div class="app-header">FIELD REPORT DASHBOARD</div>
+  <div class="app-subtitle">Field Operation / Network Maintenance Tool</div>
 
-      .footer {
-        text-align: center;
-        margin-top: 22px;
-        color: #94a3b8;
-        font-size: 13px;
-        font-weight: 600;
-      }
+  <div class="menu-tabs">
+    <button class="tab-btn active" onclick="showPage('edsPage', this)">📋 EDS REPORT</button>
+    <button class="tab-btn" onclick="showPage('ospPage', this)">🛠 OSP REPORT</button>
+  </div>
 
-      /* Mobile */
-      @media (max-width: 720px) {
-        body {
-          padding: 18px 10px;
-        }
+  <div id="edsPage" class="container page active">
+    <h2 class="section-title">📋 รายงาน EDS</h2>
+    <label class="field-label">ข้อมูลใบงาน EDS</label>
+    <textarea id="rawText" class="input-area" rows="12" placeholder="วางข้อมูล Job ตรงนี้"></textarea>
 
-        .app-header {
-          font-size: 27px;
-          letter-spacing: 1.5px;
-        }
-
-        .app-subtitle {
-          font-size: 13px;
-        }
-
-        .menu-tabs {
-          flex-direction: column;
-          max-width: 100%;
-        }
-
-        .tab-btn {
-          height: 58px;
-          font-size: 18px;
-        }
-
-        .container {
-          padding: 22px 16px 26px;
-          border-radius: 22px;
-        }
-
-        .section-title {
-          font-size: 25px;
-        }
-
-        .top-btn-group {
-          grid-template-columns: 1fr;
-        }
-
-        .input-area {
-          min-height: 180px;
-        }
-
-        .output-area {
-          min-height: 280px;
-        }
-      }
-    </style>
-  </head>
-
-  <body>
-    <div class="app-header">FIELD REPORT DASHBOARD</div>
-    <div class="app-subtitle">Field Operation / Network Maintenance Tool</div>
-
-    <div class="menu-tabs">
-      <button class="tab-btn active" onclick="showPage('edsPage', this)">
-        📋 EDS REPORT
-      </button>
-
-      <button class="tab-btn" onclick="showPage('ospPage', this)">
-        🛠 OSP REPORT
-      </button>
+    <div class="top-btn-group">
+      <button onclick="parseText()" class="btn-top btn-primary">📥 แปลงข้อมูล</button>
+      <button onclick="copyEDSReport()" class="btn-top btn-success">📋 คัดลอกรายงาน</button>
+      <button onclick="clearEDS()" class="btn-top btn-danger">🗑 Clear</button>
     </div>
 
-    <!-- EDS PAGE -->
-    <div id="edsPage" class="container page active">
-      <h2 class="section-title">📋 รายงาน EDS</h2>
+    <label class="field-label">รายงาน EDS ที่แปลงแล้ว</label>
+    <textarea id="edsReport" class="output-area" rows="25" placeholder="รายงาน EDS ที่แปลงแล้ว"></textarea>
+  </div>
 
-      <label class="field-label">ข้อมูลใบงาน EDS</label>
-      <textarea
-        id="rawText"
-        class="input-area"
-        rows="12"
-        placeholder="วางข้อมูล Job ตรงนี้"
-      ></textarea>
+  <div id="ospPage" class="container page">
+    <h2 class="section-title">👷 OSP OUTSOURCING</h2>
+    <label class="field-label">ทีมปฏิบัติงาน</label>
 
-      <div class="top-btn-group">
-        <button onclick="parseText()" class="btn-top btn-primary">
-          📥 แปลงข้อมูล
-        </button>
+    <select id="teamSelect">
+      <option value="">-- เลือกทีมปฏิบัติงาน --</option>
+      <optgroup label="MA OUTSOURCE">
+        <option value="MA UBN1 :: อัครพล เรือนเงิน :: 0818185520">MA UBN1 :: อัครพล เรือนเงิน :: 0818185520</option>
+        <option value="MA SSK1 :: วิรัตน์ จำปาหอม :: 0830896061">MA SSK1 :: วิรัตน์ จำปาหอม :: 0830896061</option>
+        <option value="MA BKN1 :: คำจันทร์ ด้านชอม :: 0935500172">MA BKN1 :: คำจันทร์ ด้านชอม :: 0935500172</option>
+        <option value="MA LEI,NLP1 :: สมพงษ์ ทับไทร :: 0909594896">MA LEI,NLP1 :: สมพงษ์ ทับไทร :: 0909594896</option>
+      </optgroup>
+      <optgroup label="BNT 3BB MA">
+        <option value="BNT 3BB MA :: CM3BB.UDN01 :: วุฒิไกร สุแดงน้อย :: 0935027684">CM3BB.UDN01 :: วุฒิไกร สุแดงน้อย :: 0935027684</option>
+        <option value="BNT 3BB MA :: CM3BB.UDN02 :: ส่งศักดิ์ จ่าบาล :: 0935030941">CM3BB.UDN02 :: ส่งศักดิ์ จ่าบาล :: 0935030941</option>
+        <option value="BNT 3BB MA :: CM3BB.UDN03 :: ไพรวรรณ พิมพิศาล :: 0935036629">CM3BB.UDN03 :: ไพรวรรณ พิมพิศาล :: 0935036629</option>
+        <option value="BNT 3BB MA :: CM3BB.UDN04 :: ณัฐพงษ์ เสมอสาย :: 0935037102">CM3BB.UDN04 :: ณัฐพงษ์ เสมอสาย :: 0935037102</option>
+        <option value="BNT 3BB MA :: CM3BB.LEI01 :: วรุตม์ ศรีโชต :: 0935043797">CM3BB.LEI01 :: วรุตม์ ศรีโชต :: 0935043797</option>
+        <option value="BNT 3BB MA :: CM3BB.BNK01 :: อภิชิต อ่อนโสภา :: 0935055481">CM3BB.BNK01 :: อภิชิต อ่อนโสภา :: 0935055481</option>
+        <option value="BNT 3BB MA :: CM3BB.BNK02 :: สุรศักดิ์ เทียบมา :: 0935056112">CM3BB.BNK02 :: สุรศักดิ์ เทียบมา :: 0935056112</option>
+        <option value="BNT 3BB MA :: CM3BB.BNK03 :: วุฒินันท์ ลาภชัย :: 0935056280">CM3BB.BNK03 :: วุฒินันท์ ลาภชัย :: 0935056280</option>
+        <option value="BNT 3BB MA :: CM3BB.BNK04 :: ธนากร ด้านชอม :: 0935056614">CM3BB.BNK04 :: ธนากร ด้านชอม :: 0935056614</option>
+        <option value="BNT 3BB MA :: CM3BB.NKI01 :: กิตติภัทร พรหมโคตร :: 0935057668">CM3BB.NKI01 :: กิตติภัทร พรหมโคตร :: 0935057668</option>
+        <option value="BNT 3BB MA :: CM3BB.NKI02 :: สุขสรร ธุระตา :: 0935058662">CM3BB.NKI02 :: สุขสรร ธุระตา :: 0935058662</option>
+        <option value="BNT 3BB MA :: CM3BB.SNK01 :: ยุทธศาสตร์ แสนจันทร์ :: 0935061739">CM3BB.SNK01 :: ยุทธศาสตร์ แสนจันทร์ :: 0935061739</option>
+        <option value="BNT 3BB MA :: CM3BB.SNK02 :: ธีรเทพ อ่อนโสภา :: 0935064595">CM3BB.SNK02 :: ธีรเทพ อ่อนโสภา :: 0935064595</option>
+        <option value="BNT 3BB MA :: CM3BB.NPM01 :: วัชรชัย กางตัน :: 0935058796">CM3BB.NPM01 :: วัชรชัย กางตัน :: 0935058796</option>
+        <option value="BNT 3BB MA :: CM3BB.NPM02 :: พรเสก สุภาพรม :: 0935059308">CM3BB.NPM02 :: พรเสก สุภาพรม :: 0935059308</option>
+      </optgroup>
+    </select>
 
-        <button onclick="copyEDSReport()" class="btn-top btn-success">
-          📋 คัดลอกรายงาน
-        </button>
+    <label class="field-label">ข้อมูลใบงาน OSP จาก TTSM</label>
+    <textarea id="ospText" class="input-area" rows="10" placeholder="วางใบงาน OSP จาก TTSM"></textarea>
 
-        <button onclick="clearEDS()" class="btn-top btn-danger">🗑 Clear</button>
-      </div>
-
-      <label class="field-label">รายงาน EDS ที่แปลงแล้ว</label>
-      <textarea
-        id="edsReport"
-        class="output-area"
-        rows="25"
-        placeholder="รายงาน EDS ที่แปลงแล้ว"
-      ></textarea>
+    <div class="top-btn-group">
+      <button onclick="parseOSP()" class="btn-top btn-primary">📥 แปลงข้อมูล</button>
+      <button onclick="copyOSPReport()" class="btn-top btn-success">📋 คัดลอกรายงาน</button>
+      <button onclick="clearOSP()" class="btn-top btn-danger">🗑 Clear</button>
     </div>
 
-    <!-- OSP PAGE -->
-    <div id="ospPage" class="container page">
-      <h2 class="section-title">👷 OSP OUTSOURCING</h2>
+    <label class="field-label">รายงาน OSP ที่แปลงแล้ว</label>
+    <textarea id="ospReport" class="output-area" rows="35" placeholder="รายงานที่แปลงแล้วจะแสดงที่นี่"></textarea>
+  </div>
 
-      <label class="field-label">ทีมปฏิบัติงาน</label>
-      <select id="teamSelect">
-        <option value="">-- เลือกทีมปฏิบัติงาน --</option>
+  <div class="footer">NQM CONTROL CENTER</div>
 
-        <optgroup label="MA OUTSOURCE">
-          <option value="MA UBN1 :: อัครพล เรือนเงิน :: 0818185520">
-            MA UBN1 :: อัครพล เรือนเงิน :: 0818185520
-          </option>
-
-          <option value="MA SSK1 :: วิรัตน์ จำปาหอม :: 0830896061">
-            MA SSK1 :: วิรัตน์ จำปาหอม :: 0830896061
-          </option>
-
-          <option value="MA BKN1 :: คำจันทร์ ด้านชอม :: 0935500172">
-            MA BKN1 :: คำจันทร์ ด้านชอม :: 0935500172
-          </option>
-
-          <option value="MA LEI,NLP1 :: สมพงษ์ ทับไทร :: 0909594896">
-            MA LEI,NLP1 :: สมพงษ์ ทับไทร :: 0909594896
-          </option>
-        </optgroup>
-
-        <optgroup label="BNT 3BB MA">
-          <option
-            value="BNT 3BB MA :: CM3BB.UDN01 :: วุฒิไกร สุแดงน้อย :: 0935027684"
-          >
-            CM3BB.UDN01 :: วุฒิไกร สุแดงน้อย :: 0935027684
-          </option>
-
-          <option
-            value="BNT 3BB MA :: CM3BB.UDN02 :: ส่งศักดิ์ จ่าบาล :: 0935030941"
-          >
-            CM3BB.UDN02 :: ส่งศักดิ์ จ่าบาล :: 0935030941
-          </option>
-
-          <option
-            value="BNT 3BB MA :: CM3BB.UDN03 :: ไพรวรรณ พิมพิศาล :: 0935036629"
-          >
-            CM3BB.UDN03 :: ไพรวรรณ พิมพิศาล :: 0935036629
-          </option>
-
-          <option
-            value="BNT 3BB MA :: CM3BB.UDN04 :: ณัฐพงษ์ เสมอสาย :: 0935037102"
-          >
-            CM3BB.UDN04 :: ณัฐพงษ์ เสมอสาย :: 0935037102
-          </option>
-
-          <option
-            value="BNT 3BB MA :: CM3BB.LEI01 :: วรุตม์ ศรีโชต :: 0935043797"
-          >
-            CM3BB.LEI01 :: วรุตม์ ศรีโชต :: 0935043797
-          </option>
-
-          <option
-            value="BNT 3BB MA :: CM3BB.BNK01 :: อภิชิต อ่อนโสภา :: 0935055481"
-          >
-            CM3BB.BNK01 :: อภิชิต อ่อนโสภา :: 0935055481
-          </option>
-
-          <option
-            value="BNT 3BB MA :: CM3BB.BNK02 :: สุรศักดิ์ เทียบมา :: 0935056112"
-          >
-            CM3BB.BNK02 :: สุรศักดิ์ เทียบมา :: 0935056112
-          </option>
-
-          <option
-            value="BNT 3BB MA :: CM3BB.BNK03 :: วุฒินันท์ ลาภชัย :: 0935056280"
-          >
-            CM3BB.BNK03 :: วุฒินันท์ ลาภชัย :: 0935056280
-          </option>
-
-          <option
-            value="BNT 3BB MA :: CM3BB.BNK04 :: ธนากร ด้านชอม :: 0935056614"
-          >
-            CM3BB.BNK04 :: ธนากร ด้านชอม :: 0935056614
-          </option>
-
-          <option
-            value="BNT 3BB MA :: CM3BB.NKI01 :: กิตติภัทร พรหมโคตร :: 0935057668"
-          >
-            CM3BB.NKI01 :: กิตติภัทร พรหมโคตร :: 0935057668
-          </option>
-
-          <option
-            value="BNT 3BB MA :: CM3BB.NKI02 :: สุขสรร ธุระตา :: 0935058662"
-          >
-            CM3BB.NKI02 :: สุขสรร ธุระตา :: 0935058662
-          </option>
-
-          <option
-            value="BNT 3BB MA :: CM3BB.SNK01 :: ยุทธศาสตร์ แสนจันทร์ :: 0935061739"
-          >
-            CM3BB.SNK01 :: ยุทธศาสตร์ แสนจันทร์ :: 0935061739
-          </option>
-
-          <option
-            value="BNT 3BB MA :: CM3BB.SNK02 :: ธีรเทพ อ่อนโสภา :: 0935064595"
-          >
-            CM3BB.SNK02 :: ธีรเทพ อ่อนโสภา :: 0935064595
-          </option>
-
-          <option
-            value="BNT 3BB MA :: CM3BB.NPM01 :: วัชรชัย กางตัน :: 0935058796"
-          >
-            CM3BB.NPM01 :: วัชรชัย กางตัน :: 0935058796
-          </option>
-
-          <option
-            value="BNT 3BB MA :: CM3BB.NPM02 :: พรเสก สุภาพรม :: 0935059308"
-          >
-            CM3BB.NPM02 :: พรเสก สุภาพรม :: 0935059308
-          </option>
-        </optgroup>
-      </select>
-
-      <label class="field-label">ข้อมูลใบงาน OSP จาก TTSM</label>
-      <textarea
-        id="ospText"
-        class="input-area"
-        rows="10"
-        placeholder="วางใบงาน OSP จาก TTSM"
-      ></textarea>
-
-      <div class="top-btn-group">
-        <button onclick="parseOSP()" class="btn-top btn-primary">
-          📥 แปลงข้อมูล
-        </button>
-
-        <button onclick="copyOSPReport()" class="btn-top btn-success">
-          📋 คัดลอกรายงาน
-        </button>
-
-        <button onclick="clearOSP()" class="btn-top btn-danger">🗑 Clear</button>
-      </div>
-
-      <label class="field-label">รายงาน OSP ที่แปลงแล้ว</label>
-      <textarea
-        id="ospReport"
-        class="output-area"
-        rows="35"
-        placeholder="รายงานที่แปลงแล้วจะแสดงที่นี่"
-      ></textarea>
-    </div>
-
-    <script>
-      function checkFactoryAuth() {
-        const auth = JSON.parse(localStorage.getItem('factoryAuth'));
-
-        if (!auth) {
-          location.replace(
-            'https://pongthepstar8-web.github.io/tool-launcher/'
-          );
-          return false;
-        }
-
-        const expireTime = 8 * 60 * 60 * 1000; // 8 ชั่วโมง
-
-        if (Date.now() - auth.loginTime > expireTime) {
-          localStorage.clear();
-
-          location.replace(
-            'https://pongthepstar8-web.github.io/tool-launcher/'
-          );
-          return false;
-        }
-
-        return true;
+  <script>
+    function checkFactoryAuth() {
+      const auth = JSON.parse(localStorage.getItem('factoryAuth'));
+      if (!auth) {
+        location.replace('https://pongthepstar8-web.github.io/tool-launcher/');
+        return false;
       }
 
-      checkFactoryAuth();
-      function parseOSP() {
-        const team = document.getElementById('teamSelect').value;
-        const reportTitle = team.startsWith('BNT 3BB MA')
-          ? '👷 BNT 3BB MA'
-          : '👷 OSP OUTSOURCING NQM';
-        const text = document.getElementById('ospText').value;
+      const expireTime = 8 * 60 * 60 * 1000;
+      if (Date.now() - auth.loginTime > expireTime) {
+        localStorage.clear();
+        location.replace('https://pongthepstar8-web.github.io/tool-launcher/');
+        return false;
+      }
+      return true;
+    }
 
-        // JB
-        const job = (text.match(/JB\d{2}-\d+/i) || [''])[0];
+    checkFactoryAuth();
 
-        // Title
-        const title = (text.match(/Title\s*:\s*([\s\S]*?)JB ID\s*:/) || [
-          '',
-          '',
-        ])[1]
-          .replace(/\n/g, ' ')
-          .replace(/\s+/g, ' ')
-          .trim();
+    function parseOSP() {
+      const team = document.getElementById('teamSelect').value;
+      const reportTitle = team.startsWith('BNT 3BB MA')
+        ? '👷 BNT 3BB MA'
+        : '👷 OSP OUTSOURCING NQM';
+      const text = document.getElementById('ospText').value;
 
-        // Priority
-        const priority = (text.match(/Priority\s*:\s*(.+)/) || [
-          '',
-          '',
-        ])[1].trim();
-        let issue = 'เข้าตรวจสอบแก้ไขเหตุขัดข้อง';
+      const job = (text.match(/JB\d{2}-\d+/i) || [''])[0];
+      const title = (text.match(/Title\s*:\s*([\s\S]*?)JB ID\s*:/i) || ['', ''])[1]
+        .replace(/\n/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim();
+      const priority = (text.match(/Priority\s*:\s*(.+)/i) || ['', ''])[1].trim();
 
-        const titleUpper = title.toUpperCase();
+      let issue = 'เข้าตรวจสอบแก้ไขเหตุขัดข้อง';
+      const titleUpper = title.toUpperCase();
+      const hasHighLoss = /\bHIGH\s*LOS(?:S)?\b/i.test(title) || titleUpper.includes('POWERHIGHLOSS');
+      const isSplitter = titleUpper.includes('SPLITTER');
+      const isPon = titleUpper.includes('PON');
 
-        const isSplitter = titleUpper.includes('SPLITTER');
+      if (titleUpper.includes('METRONET') && hasHighLoss) {
+        issue = 'เข้าตรวจสอบ Metronet High Loss';
+      } else if (titleUpper.includes('METRONET') && titleUpper.includes('CRC ERROR')) {
+        issue = 'เข้าตรวจสอบ Metronet CRC Error';
+      } else if (titleUpper.includes('ERPS') && titleUpper.includes('LOOP BROKEN')) {
+        issue = 'เข้าตรวจสอบ ERPS Loop Broken';
+      } else if (titleUpper.includes('LINK DOWN')) {
+        issue = 'เข้าตรวจสอบ Link Down';
+      } else if (
+        isSplitter &&
+        (hasHighLoss || titleUpper.includes('ค่า POWER ที่ตู้สูง'.toUpperCase()))
+      ) {
+        issue = 'เข้าตรวจสอบ Splitter High Loss';
+      } else if (isPon && hasHighLoss) {
+        issue = 'เข้าตรวจสอบ PON High Loss';
+      } else if (hasHighLoss) {
+        issue = 'เข้าตรวจสอบ High Loss';
+      } else if (isPon && titleUpper.includes('DOWN')) {
+        issue = 'เข้าตรวจสอบ PON Down';
+      } else if (isSplitter && titleUpper.includes('DOWN')) {
+        issue = 'เข้าตรวจสอบ Splitter Down';
+      }
 
-        const isPon = titleUpper.includes('PON');
-
-        const isHighLoss =
-          titleUpper.includes('HIGH LOSS') ||
-          titleUpper.includes('HIGHLOSS') ||
-          titleUpper.includes('POWERHIGHLOSS') ||
-          titleUpper.includes('ค่า POWER ที่ตู้สูง'.toUpperCase());
-
-        // Splitter High Loss
-        if (isSplitter && isHighLoss) {
-          issue = 'เข้าตรวจสอบ Splitter High Loss';
-        }
-
-        // PON High Loss
-        else if (isPon && isHighLoss) {
-          issue = 'เข้าตรวจสอบ PON High Loss';
-        }
-
-        // High Loss ทั่วไป
-        else if (isHighLoss) {
-          issue = 'เข้าตรวจสอบ High Loss';
-        }
-
-        // PON Down
-        else if (isPon && titleUpper.includes('DOWN')) {
-          issue = 'เข้าตรวจสอบ PON Down';
-        }
-
-        // Splitter Down
-        else if (isSplitter && titleUpper.includes('DOWN')) {
-          issue = 'เข้าตรวจสอบ Splitter Down';
-        }
-
-        // ตรวจค่า Rx
-        const rxMatch = title.match(/Rx\s*[-:]\s*(-?\d+\.?\d*)/i);
-
-        if (rxMatch) {
-          const rxValue = parseFloat(rxMatch[1]);
-
-          if (rxValue <= -29) {
-            if (isSplitter) {
-              issue = 'เข้าตรวจสอบ Splitter High Loss';
-            } else if (isPon) {
-              issue = 'เข้าตรวจสอบ PON High Loss';
-            } else {
-              issue = 'เข้าตรวจสอบ High Loss';
-            }
+      const rxMatch = title.match(/Rx\s*[-:]\s*(-?\d+\.?\d*)/i);
+      if (rxMatch) {
+        const rxValue = parseFloat(rxMatch[1]);
+        if (rxValue <= -29) {
+          if (titleUpper.includes('METRONET')) {
+            issue = 'เข้าตรวจสอบ Metronet High Loss';
+          } else if (isSplitter) {
+            issue = 'เข้าตรวจสอบ Splitter High Loss';
+          } else if (isPon) {
+            issue = 'เข้าตรวจสอบ PON High Loss';
+          } else {
+            issue = 'เข้าตรวจสอบ High Loss';
           }
         }
-        // Start
-        const start = (text.match(/Assign Date\s*:\s*(.+)/) || [
-          '',
-          '',
-        ])[1].trim();
+      }
 
-        // Finish
-        const finish = (text.match(/To be Finish before\s*:\s*(.+)/) || [
-          '',
-          '',
-        ])[1].trim();
+      const start = (text.match(/Assign Date\s*:\s*(.+)/i) || ['', ''])[1].trim();
+      const finish = (text.match(/To be Finish before\s*:\s*(.+)/i) || ['', ''])[1].trim();
 
-        let gps = '';
+      const coordMatches = [
+        ...title.matchAll(
+          /([A-Z0-9_\/-]+)?[\[\(]\s*(-?\d+(?:\.\d+)?)\s*,\s*(-?\d+(?:\.\d+)?)\s*[\]\)]/gi
+        ),
+      ];
 
-        const coordMatches = [
-          ...title.matchAll(
-            /([A-Z0-9_\/-]+)?[\[\(]\s*(-?\d+(?:\.\d+)?)\s*,\s*(-?\d+(?:\.\d+)?)\s*[\]\)]/gi
-          ),
-        ];
+      const gps = coordMatches
+        .map((match) => {
+          const pointName = match[1] || 'GPS';
+          const firstCoordinate = parseFloat(match[2]);
+          const secondCoordinate = parseFloat(match[3]);
+          let latitudeText = match[2];
+          let longitudeText = match[3];
 
-        if (coordMatches.length > 0) {
-          gps = coordMatches
-            .map((match) => {
-              const pointName = match[1] || 'GPS';
+          if (Math.abs(firstCoordinate) > 90 && Math.abs(secondCoordinate) <= 90) {
+            latitudeText = match[3];
+            longitudeText = match[2];
+          }
 
-              const firstCoordinate = parseFloat(match[2]);
-              const secondCoordinate = parseFloat(match[3]);
+          return `📍 ${pointName} : ${latitudeText},${longitudeText}`;
+        })
+        .join('\n');
 
-              let latitudeText = match[2];
-              let longitudeText = match[3];
+      const assignTime = new Date()
+        .toLocaleString('en-GB', {
+          day: '2-digit',
+          month: 'short',
+          year: '2-digit',
+          hour: '2-digit',
+          minute: '2-digit',
+          hour12: false,
+        })
+        .replace(',', '')
+        .replace(/ /g, '-')
+        .replace(/-(\d{2}:\d{2})$/, ' $1');
 
-              // ถ้าค่าแรกเกินช่วง Latitude แสดงว่าเรียงแบบ Longitude,Latitude
-              if (
-                Math.abs(firstCoordinate) > 90 &&
-                Math.abs(secondCoordinate) <= 90
-              ) {
-                latitudeText = match[3];
-                longitudeText = match[2];
-              }
-
-              return `📍 ${pointName} : ${latitudeText},${longitudeText}`;
-            })
-            .join('\n');
-        }
-
-        const now = new Date();
-
-        const assignTime = now
-          .toLocaleString('en-GB', {
-            day: '2-digit',
-            month: 'short',
-            year: '2-digit',
-            hour: '2-digit',
-            minute: '2-digit',
-            hour12: false,
-          })
-          .replace(',', '')
-          .replace(/ /g, '-')
-          .replace(/-(\d{2}:\d{2})$/, ' $1');
-
-        const report = `${reportTitle}
+      const report = `${reportTitle}
 TEAM :: ${team || '[เลือกทีม]'}
 ━━━━━━━━━━━━━━━━━━━━━━
 ใบงานที่ :: [ระบุ]
@@ -700,86 +451,28 @@ Patch cord =
 Pigtail =
 Connector =`;
 
-        document.getElementById('ospReport').value = report;
-      }
-      function copyOSPReport() {
-        const text = document.getElementById('ospReport').value;
+      document.getElementById('ospReport').value = report;
+    }
 
-        navigator.clipboard.writeText(text);
+    function parseText() {
+      const text = document.getElementById('rawText').value;
+      const job = (text.match(/JB\d{2}-\d+/i) || [''])[0];
+      const title = (text.match(/Title\s*:\s*([\s\S]*?)JB ID/i) || ['', ''])[1]
+        .replace(/\n/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim();
+      const name = (text.match(/Assign To\s*:\s*(.+)/i) || ['', ''])[1].trim();
+      const telSection = text.split(/Assign To/i)[1] || '';
+      const tel = (telSection.match(/0[689]\d{8}/) || [''])[0];
+      const created = (text.match(/Assign Date\s*:\s*(.+)/i) || ['', ''])[1].trim();
+      const finish = (text.match(/To be Finish before\s*:\s*(.+)/i) || ['', ''])[1].trim();
+      const priority = (text.match(/Priority\s*:\s*(.+)/i) || ['', ''])[1].trim();
+      const problemType = (text.match(/Problem Type\s*:\s*(.+)/i) || ['', ''])[1].trim();
+      const problemService = (text.match(/Problem Service\s*:\s*(.+)/i) || ['', ''])[1].trim();
+      const subsystem = (text.match(/Subsystem\s*:\s*(.+)/i) || ['', ''])[1].trim();
+      const assignBy = (text.match(/Assign by\s*:\s*([\s\S]*?)Telephone\s*:/i) || ['', ''])[1].trim();
 
-        alert('✅ คัดลอกรายงานแล้ว');
-      }
-      function clearOSP() {
-        document.getElementById('teamSelect').selectedIndex = 0;
-
-        document.getElementById('ospText').value = '';
-
-        document.getElementById('ospReport').value = '';
-
-        alert('✅ ล้างข้อมูลแล้ว');
-      }
-    </script>
-
-    <script>
-      function parseText() {
-        const text = document.getElementById('rawText').value;
-
-        // JOB
-        const job = (text.match(/JB\d{2}-\d+/) || [''])[0];
-
-        // Title
-        const title = (text.match(/Title\s*:\s*([\s\S]*?)JB ID/) || ['', ''])[1]
-          .replace(/\n/g, ' ')
-          .replace(/\s+/g, ' ')
-          .trim();
-
-        // Assign To
-        const name = (text.match(/Assign To\s*:\s*(.+)/) || ['', ''])[1].trim();
-
-        // Tel
-        const telSection = text.split('Assign To')[1] || '';
-
-        const tel = (telSection.match(/0[689]\d{8}/) || [''])[0];
-
-        // Created
-        const created = (text.match(/Assign Date\s*:\s*(.+)/) || [
-          '',
-          '',
-        ])[1].trim();
-
-        // Finish
-        const finish = (text.match(/To be Finish before\s*:\s*(.+)/) || [
-          '',
-          '',
-        ])[1].trim();
-        // Priority
-        const priority = (text.match(/Priority\s*:\s*(.+)/) || [
-          '',
-          '',
-        ])[1].trim();
-
-        // Problem Type
-        const problemType = (text.match(/Problem Type\s*:\s*(.+)/) || [
-          '',
-          '',
-        ])[1].trim();
-
-        // Problem Service
-        const problemService = (text.match(/Problem Service\s*:\s*(.+)/) || [
-          '',
-          '',
-        ])[1].trim();
-
-        // Subsystem
-        const subsystem = (text.match(/Subsystem\s*:\s*(.+)/) || [
-          '',
-          '',
-        ])[1].trim();
-        const assignBy = (text.match(
-          /Assign by\s*:\s*([\s\S]*?)Telephone\s*:/i
-        ) || ['', ''])[1].trim();
-
-        const report = `📋 Update
+      const report = `📋 Update
 Zone : [ระบุ UBN/KKN]
 JOB : ${job}
 Title : ${title}
@@ -803,38 +496,48 @@ Tel. : ${tel}
 :: (เจอแผล) : [ระบุ]
 :: สาเหตุเสีย : [ระบุ]
 :: Done : [ระบุ]
-
 `;
 
-        document.getElementById('edsReport').value = report;
+      document.getElementById('edsReport').value = report;
+    }
+
+    async function copyTextFrom(id, message) {
+      const text = document.getElementById(id).value;
+      try {
+        await navigator.clipboard.writeText(text);
+        alert(message);
+      } catch (error) {
+        alert('❌ ไม่สามารถคัดลอกได้ กรุณาลองใหม่');
       }
+    }
 
-      function copyEDSReport() {
-        const text = document.getElementById('edsReport').value;
+    function copyOSPReport() {
+      copyTextFrom('ospReport', '✅ คัดลอกรายงานแล้ว');
+    }
 
-        navigator.clipboard.writeText(text);
+    function copyEDSReport() {
+      copyTextFrom('edsReport', '✅ คัดลอกรายงาน EDS แล้ว');
+    }
 
-        alert('✅ คัดลอกรายงาน EDS แล้ว');
-      }
-      function showPage(pageId, btn) {
-        document.querySelectorAll('.page').forEach((page) => {
-          page.classList.remove('active');
-        });
+    function clearOSP() {
+      document.getElementById('teamSelect').selectedIndex = 0;
+      document.getElementById('ospText').value = '';
+      document.getElementById('ospReport').value = '';
+      alert('✅ ล้างข้อมูลแล้ว');
+    }
 
-        document.getElementById(pageId).classList.add('active');
+    function clearEDS() {
+      document.getElementById('rawText').value = '';
+      document.getElementById('edsReport').value = '';
+      alert('✅ ล้างข้อมูล EDS แล้ว');
+    }
 
-        document.querySelectorAll('.tab-btn').forEach((tab) => {
-          tab.classList.remove('active');
-        });
-
-        btn.classList.add('active');
-      }
-      function clearEDS() {
-        document.getElementById('rawText').value = '';
-        document.getElementById('edsReport').value = '';
-
-        alert('✅ ล้างข้อมูล EDS แล้ว');
-      }
-    </script>
-  </body>
+    function showPage(pageId, btn) {
+      document.querySelectorAll('.page').forEach((page) => page.classList.remove('active'));
+      document.getElementById(pageId).classList.add('active');
+      document.querySelectorAll('.tab-btn').forEach((tab) => tab.classList.remove('active'));
+      btn.classList.add('active');
+    }
+  </script>
+</body>
 </html>
