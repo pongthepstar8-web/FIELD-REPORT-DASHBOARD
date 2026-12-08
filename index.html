@@ -1,284 +1,32 @@
 <!DOCTYPE html>
 <html lang="th">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Field Report Dashboard</title>
-  <style>
-    * { box-sizing: border-box; }
-    body {
-      margin: 0; min-height: 100vh; font-family: "Segoe UI", Arial, sans-serif;
-      background: radial-gradient(circle at top left, rgba(13,110,253,.18), transparent 36%),
-                  linear-gradient(135deg,#eef4ff 0%,#f8fafc 50%,#eef2f7 100%);
-      color:#0f172a; padding:28px 18px;
-    }
-    .app-header { text-align:center; margin-bottom:6px; font-size:38px; font-weight:900; letter-spacing:3px;
-      background:linear-gradient(90deg,#0d6efd,#06b6d4,#2563eb); -webkit-background-clip:text;
-      -webkit-text-fill-color:transparent; text-shadow:0 8px 20px rgba(13,110,253,.18); }
-    .app-subtitle { text-align:center; color:#64748b; font-weight:600; margin-bottom:28px; letter-spacing:.3px; }
-    .menu-tabs { display:flex; gap:14px; max-width:920px; margin:0 auto 26px; padding:7px;
-      background:rgba(255,255,255,.78); backdrop-filter:blur(10px); border-radius:24px;
-      box-shadow:0 14px 38px rgba(15,23,42,.13); }
-    .tab-btn { flex:1; height:68px; border:1px solid rgba(148,163,184,.25); border-radius:19px;
-      background:rgba(255,255,255,.9); color:#334155; font-size:20px; font-weight:850; cursor:pointer; transition:.25s ease; }
-    .tab-btn:hover { transform:translateY(-2px); background:#fff; box-shadow:0 10px 25px rgba(15,23,42,.13); }
-    .tab-btn.active { color:#fff; border:none; background:linear-gradient(135deg,#0d6efd,#00c6ff);
-      box-shadow:0 13px 30px rgba(13,110,253,.35); }
-    .page { display:none; animation:fadeIn .22s ease; } .page.active { display:block; }
-    @keyframes fadeIn { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:translateY(0); } }
-    .container { max-width:820px; margin:0 auto; background:rgba(255,255,255,.94); backdrop-filter:blur(12px);
-      border:1px solid rgba(203,213,225,.9); border-radius:28px; padding:30px 30px 34px;
-      box-shadow:0 22px 65px rgba(15,23,42,.15), inset 0 1px 0 rgba(255,255,255,.8); }
-    .section-title { text-align:center; margin:0 0 24px; font-size:30px; font-weight:900; color:#0d6efd; letter-spacing:.5px; }
-    .field-label { display:block; margin:12px 0 7px; font-size:14px; font-weight:850; color:#334155; }
-    textarea,select,input { width:100%; border-radius:16px; border:1.5px solid #dbeafe; background:#fff;
-      color:#0f172a; font-size:15px; line-height:1.55; transition:.2s ease; }
-    textarea { padding:16px; resize:vertical; } select { height:54px; padding:0 14px; font-weight:750; color:#334155; margin-bottom:12px; cursor:pointer; }
-    textarea:focus,select:focus,input:focus { outline:none; border-color:#0d6efd; box-shadow:0 0 0 4px rgba(13,110,253,.12); }
-    .input-area { min-height:220px; } .output-area { min-height:360px; background:linear-gradient(180deg,#f8fafc,#fff);
-      border:1.5px solid #cbd5e1; font-family:Consolas,"Courier New",monospace; font-size:14px; color:#0f172a;
-      box-shadow:inset 0 2px 10px rgba(15,23,42,.04); }
-    .top-btn-group { display:grid; grid-template-columns:1fr 1fr 120px; gap:12px; margin:16px 0 20px; }
-    .btn-top { height:56px; padding:0 14px; border-radius:16px; border:none; color:#fff; font-size:16px;
-      font-weight:850; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:8px; transition:.22s ease;
-      box-shadow:0 10px 24px rgba(15,23,42,.16); }
-    .btn-primary { background:linear-gradient(135deg,#0d6efd,#00b4ff); }
-    .btn-success { background:linear-gradient(135deg,#16a34a,#4ade80); }
-    .btn-danger { background:linear-gradient(135deg,#ef4444,#fb7185); }
-    .btn-top:hover { transform:translateY(-3px); filter:brightness(1.04); box-shadow:0 15px 32px rgba(15,23,42,.22); }
-    .btn-top:active { transform:scale(.97); } .footer { text-align:center; margin-top:22px; color:#94a3b8; font-size:13px; font-weight:600; }
-    @media(max-width:720px){ body{padding:18px 10px}.app-header{font-size:27px;letter-spacing:1.5px}.app-subtitle{font-size:13px}
-      .menu-tabs{flex-direction:column;max-width:100%}.tab-btn{height:58px;font-size:18px}.container{padding:22px 16px 26px;border-radius:22px}
-      .section-title{font-size:25px}.top-btn-group{grid-template-columns:1fr}.input-area{min-height:180px}.output-area{min-height:280px} }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Field Report Dashboard</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;font-family:"Segoe UI",Arial,sans-serif;background:radial-gradient(circle at top left,rgba(13,110,253,.18),transparent 36%),linear-gradient(135deg,#eef4ff 0%,#f8fafc 50%,#eef2f7 100%);color:#0f172a;padding:28px 18px}.app-header{text-align:center;margin-bottom:6px;font-size:38px;font-weight:900;letter-spacing:3px;background:linear-gradient(90deg,#0d6efd,#06b6d4,#2563eb);-webkit-background-clip:text;-webkit-text-fill-color:transparent;text-shadow:0 8px 20px rgba(13,110,253,.18)}.app-subtitle{text-align:center;color:#64748b;font-weight:600;margin-bottom:28px}.menu-tabs{display:flex;gap:14px;max-width:920px;margin:0 auto 26px;padding:7px;background:rgba(255,255,255,.78);backdrop-filter:blur(10px);border-radius:24px;box-shadow:0 14px 38px rgba(15,23,42,.13)}.tab-btn{flex:1;height:68px;border:1px solid rgba(148,163,184,.25);border-radius:19px;background:rgba(255,255,255,.9);color:#334155;font-size:20px;font-weight:850;cursor:pointer;transition:.25s}.tab-btn:hover{transform:translateY(-2px);background:#fff;box-shadow:0 10px 25px rgba(15,23,42,.13)}.tab-btn.active{color:#fff;border:none;background:linear-gradient(135deg,#0d6efd,#00c6ff);box-shadow:0 13px 30px rgba(13,110,253,.35)}.page{display:none;animation:fadeIn .22s}.page.active{display:block}@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}.container{max-width:820px;margin:0 auto;background:rgba(255,255,255,.94);backdrop-filter:blur(12px);border:1px solid rgba(203,213,225,.9);border-radius:28px;padding:30px 30px 34px;box-shadow:0 22px 65px rgba(15,23,42,.15),inset 0 1px 0 rgba(255,255,255,.8)}.section-title{text-align:center;margin:0 0 24px;font-size:30px;font-weight:900;color:#0d6efd}.field-label{display:block;margin:12px 0 7px;font-size:14px;font-weight:850;color:#334155}textarea,select{width:100%;border-radius:16px;border:1.5px solid #dbeafe;background:#fff;color:#0f172a;font-size:15px;line-height:1.55;transition:.2s}textarea{padding:16px;resize:vertical}select{height:54px;padding:0 14px;font-weight:750;color:#334155;margin-bottom:12px;cursor:pointer}textarea:focus,select:focus{outline:none;border-color:#0d6efd;box-shadow:0 0 0 4px rgba(13,110,253,.12)}.input-area{min-height:220px}.output-area{min-height:360px;background:linear-gradient(180deg,#f8fafc,#fff);border:1.5px solid #cbd5e1;font-family:Consolas,"Courier New",monospace;font-size:14px;box-shadow:inset 0 2px 10px rgba(15,23,42,.04)}.top-btn-group{display:grid;grid-template-columns:1fr 1fr 120px;gap:12px;margin:16px 0 20px}.btn-top{height:56px;padding:0 14px;border-radius:16px;border:none;color:#fff;font-size:16px;font-weight:850;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;transition:.22s;box-shadow:0 10px 24px rgba(15,23,42,.16)}.btn-primary{background:linear-gradient(135deg,#0d6efd,#00b4ff)}.btn-success{background:linear-gradient(135deg,#16a34a,#4ade80)}.btn-danger{background:linear-gradient(135deg,#ef4444,#fb7185)}.btn-top:hover{transform:translateY(-3px);filter:brightness(1.04);box-shadow:0 15px 32px rgba(15,23,42,.22)}.footer{text-align:center;margin-top:22px;color:#94a3b8;font-size:13px;font-weight:600}@media(max-width:720px){body{padding:18px 10px}.app-header{font-size:27px}.menu-tabs{flex-direction:column}.container{padding:22px 16px 26px}.top-btn-group{grid-template-columns:1fr}.input-area{min-height:180px}.output-area{min-height:280px}}
+</style>
 </head>
 <body>
-  <div class="app-header">FIELD REPORT DASHBOARD</div>
-  <div class="app-subtitle">Field Operation / Network Maintenance Tool</div>
-  <div class="menu-tabs">
-    <button class="tab-btn active" onclick="showPage('edsPage',this)">📋 EDS REPORT</button>
-    <button class="tab-btn" onclick="showPage('ospPage',this)">🛠 OSP REPORT</button>
-  </div>
-
-  <div id="edsPage" class="container page active">
-    <h2 class="section-title">📋 รายงาน EDS</h2>
-    <label class="field-label">ข้อมูลใบงาน EDS</label>
-    <textarea id="rawText" class="input-area" rows="12" placeholder="วางข้อมูล Job ตรงนี้"></textarea>
-    <div class="top-btn-group">
-      <button onclick="parseText()" class="btn-top btn-primary">📥 แปลงข้อมูล</button>
-      <button onclick="copyEDSReport()" class="btn-top btn-success">📋 คัดลอกรายงาน</button>
-      <button onclick="clearEDS()" class="btn-top btn-danger">🗑 Clear</button>
-    </div>
-    <label class="field-label">รายงาน EDS ที่แปลงแล้ว</label>
-    <textarea id="edsReport" class="output-area" rows="25" placeholder="รายงาน EDS ที่แปลงแล้ว"></textarea>
-  </div>
-
-  <div id="ospPage" class="container page">
-    <h2 class="section-title">👷 OSP OUTSOURCING</h2>
-    <label class="field-label">ทีมปฏิบัติงาน</label>
-    <select id="teamSelect">
-      <option value="">-- เลือกทีมปฏิบัติงาน --</option>
-      <optgroup label="MA OUTSOURCE">
-        <option value="MA UBN1 :: อัครพล เรือนเงิน :: 0818185520">MA UBN1 :: อัครพล เรือนเงิน :: 0818185520</option>
-        <option value="MA SSK1 :: วิรัตน์ จำปาหอม :: 0830896061">MA SSK1 :: วิรัตน์ จำปาหอม :: 0830896061</option>
-        <option value="MA BKN1 :: คำจันทร์ ด้านชอม :: 0935500172">MA BKN1 :: คำจันทร์ ด้านชอม :: 0935500172</option>
-        <option value="MA LEI,NLP1 :: สมพงษ์ ทับไทร :: 0909594896">MA LEI,NLP1 :: สมพงษ์ ทับไทร :: 0909594896</option>
-      </optgroup>
-      <optgroup label="BNT 3BB MA">
-        <option value="BNT 3BB MA :: CM3BBBNT.UDN01 :: วุฒิไกร สุแดงน้อย :: 0935027684">CM3BBBNT.UDN01 :: วุฒิไกร สุแดงน้อย :: 0935027684</option>
-        <option value="BNT 3BB MA :: CM3BBBNT.UDN02 :: ส่งศักดิ์ จ่าบาล :: 0935030941">CM3BBBNT.UDN02 :: ส่งศักดิ์ จ่าบาล :: 0935030941</option>
-        <option value="BNT 3BB MA :: CM3BBBNT.UDN03 :: ไพรวรรณ พิมพิศาล :: 0935036629">CM3BBBNT.UDN03 :: ไพรวรรณ พิมพิศาล :: 0935036629</option>
-        <option value="BNT 3BB MA :: CM3BBBNT.UDN04 :: ณัฐพงษ์ เสมอสาย :: 0935037102">CM3BBBNT.UDN04 :: ณัฐพงษ์ เสมอสาย :: 0935037102</option>
-        <option value="BNT 3BB MA :: CM3BBBNT.LEI01 :: วรุตม์ ศรีโชต :: 0935043797">CM3BBBNT.LEI01 :: วรุตม์ ศรีโชต :: 0935043797</option>
-        <option value="BNT 3BB MA :: CM3BBBNT.BNK01 :: อภิชิต อ่อนโสภา :: 0935055481">CM3BBBNT.BNK01 :: อภิชิต อ่อนโสภา :: 0935055481</option>
-        <option value="BNT 3BB MA :: CM3BBBNT.BNK02 :: สุรศักดิ์ เทียบมา :: 0935056112">CM3BBBNT.BNK02 :: สุรศักดิ์ เทียบมา :: 0935056112</option>
-        <option value="BNT 3BB MA :: CM3BBBNT.BNK03 :: วุฒินันท์ ลาภชัย :: 0935056280">CM3BBBNT.BNK03 :: วุฒินันท์ ลาภชัย :: 0935056280</option>
-        <option value="BNT 3BB MA :: CM3BBBNT.BNK04 :: ธนากร ด้านชอม :: 0935056614">CM3BBBNT.BNK04 :: ธนากร ด้านชอม :: 0935056614</option>
-        <option value="BNT 3BB MA :: CM3BBBNT.NKI01 :: กิตติภัทร พรหมโคตร :: 0935057668">CM3BBBNT.NKI01 :: กิตติภัทร พรหมโคตร :: 0935057668</option>
-        <option value="BNT 3BB MA :: CM3BBBNT.NKI02 :: สุขสรร ธุระตา :: 0935058662">CM3BBBNT.NKI02 :: สุขสรร ธุระตา :: 0935058662</option>
-        <option value="BNT 3BB MA :: CM3BBBNT.SNK01 :: ยุทธศาสตร์ แสนจันทร์ :: 0935061739">CM3BBBNT.SNK01 :: ยุทธศาสตร์ แสนจันทร์ :: 0935061739</option>
-        <option value="BNT 3BB MA :: CM3BBBNT.SNK02 :: ธีรเทพ อ่อนโสภา :: 0935064595">CM3BBBNT.SNK02 :: ธีรเทพ อ่อนโสภา :: 0935064595</option>
-        <option value="BNT 3BB MA :: CM3BBBNT.NPM01 :: วัชรชัย กางตัน :: 0935058796">CM3BBBNT.NPM01 :: วัชรชัย กางตัน :: 0935058796</option>
-        <option value="BNT 3BB MA :: CM3BBBNT.NPM02 :: พรเสก สุภาพรม :: 0935059308">CM3BBBNT.NPM02 :: พรเสก สุภาพรม :: 0935059308</option>
-      </optgroup>
-    </select>
-    <label class="field-label">ข้อมูลใบงาน OSP จาก TTSM</label>
-    <textarea id="ospText" class="input-area" rows="10" placeholder="วางใบงาน OSP จาก TTSM"></textarea>
-    <div class="top-btn-group">
-      <button onclick="parseOSP()" class="btn-top btn-primary">📥 แปลงข้อมูล</button>
-      <button onclick="copyOSPReport()" class="btn-top btn-success">📋 คัดลอกรายงาน</button>
-      <button onclick="clearOSP()" class="btn-top btn-danger">🗑 Clear</button>
-    </div>
-    <label class="field-label">รายงาน OSP ที่แปลงแล้ว</label>
-    <textarea id="ospReport" class="output-area" rows="35" placeholder="รายงานที่แปลงแล้วจะแสดงที่นี่"></textarea>
-  </div>
-  <div class="footer">NQM CONTROL CENTER</div>
-
+<div class="app-header">FIELD REPORT DASHBOARD</div><div class="app-subtitle">Field Operation / Network Maintenance Tool</div>
+<div class="menu-tabs"><button class="tab-btn active" onclick="showPage('edsPage',this)">📋 EDS REPORT</button><button class="tab-btn" onclick="showPage('ospPage',this)">🛠 OSP REPORT</button></div>
+<div id="edsPage" class="container page active"><h2 class="section-title">📋 รายงาน EDS</h2><label class="field-label">ข้อมูลใบงาน EDS</label><textarea id="rawText" class="input-area" rows="12" placeholder="วางข้อมูล Job ตรงนี้"></textarea><div class="top-btn-group"><button onclick="parseText()" class="btn-top btn-primary">📥 แปลงข้อมูล</button><button onclick="copyEDSReport()" class="btn-top btn-success">📋 คัดลอกรายงาน</button><button onclick="clearEDS()" class="btn-top btn-danger">🗑 Clear</button></div><label class="field-label">รายงาน EDS ที่แปลงแล้ว</label><textarea id="edsReport" class="output-area" rows="25"></textarea></div>
+<div id="ospPage" class="container page"><h2 class="section-title">👷 OSP OUTSOURCING</h2><label class="field-label">ทีมปฏิบัติงาน</label><select id="teamSelect"><option value="">-- เลือกทีมปฏิบัติงาน --</option><optgroup label="MA OUTSOURCE"><option value="MA UBN1 :: อัครพล เรือนเงิน :: 0818185520">MA UBN1 :: อัครพล เรือนเงิน :: 0818185520</option><option value="MA SSK1 :: วิรัตน์ จำปาหอม :: 0830896061">MA SSK1 :: วิรัตน์ จำปาหอม :: 0830896061</option><option value="MA BKN1 :: คำจันทร์ ด้านชอม :: 0935500172">MA BKN1 :: คำจันทร์ ด้านชอม :: 0935500172</option><option value="MA LEI,NLP1 :: สมพงษ์ ทับไทร :: 0909594896">MA LEI,NLP1 :: สมพงษ์ ทับไทร :: 0909594896</option></optgroup><optgroup label="BNT 3BB MA"><option value="BNT 3BB MA :: CM3BBBNT.UDN01 :: วุฒิไกร สุแดงน้อย :: 0935027684">CM3BBBNT.UDN01 :: วุฒิไกร สุแดงน้อย :: 0935027684</option><option value="BNT 3BB MA :: CM3BBBNT.UDN02 :: ส่งศักดิ์ จ่าบาล :: 0935030941">CM3BBBNT.UDN02 :: ส่งศักดิ์ จ่าบาล :: 0935030941</option><option value="BNT 3BB MA :: CM3BBBNT.UDN03 :: ไพรวรรณ พิมพิศาล :: 0935036629">CM3BBBNT.UDN03 :: ไพรวรรณ พิมพิศาล :: 0935036629</option><option value="BNT 3BB MA :: CM3BBBNT.UDN04 :: ณัฐพงษ์ เสมอสาย :: 0935037102">CM3BBBNT.UDN04 :: ณัฐพงษ์ เสมอสาย :: 0935037102</option><option value="BNT 3BB MA :: CM3BBBNT.LEI01 :: วรุตม์ ศรีโชต :: 0935043797">CM3BBBNT.LEI01 :: วรุตม์ ศรีโชต :: 0935043797</option><option value="BNT 3BB MA :: CM3BBBNT.BNK01 :: อภิชิต อ่อนโสภา :: 0935055481">CM3BBBNT.BNK01 :: อภิชิต อ่อนโสภา :: 0935055481</option><option value="BNT 3BB MA :: CM3BBBNT.BNK02 :: สุรศักดิ์ เทียบมา :: 0935056112">CM3BBBNT.BNK02 :: สุรศักดิ์ เทียบมา :: 0935056112</option><option value="BNT 3BB MA :: CM3BBBNT.BNK03 :: วุฒินันท์ ลาภชัย :: 0935056280">CM3BBBNT.BNK03 :: วุฒินันท์ ลาภชัย :: 0935056280</option><option value="BNT 3BB MA :: CM3BBBNT.BNK04 :: ธนากร ด้านชอม :: 0935056614">CM3BBBNT.BNK04 :: ธนากร ด้านชอม :: 0935056614</option><option value="BNT 3BB MA :: CM3BBBNT.NKI01 :: กิตติภัทร พรหมโคตร :: 0935057668">CM3BBBNT.NKI01 :: กิตติภัทร พรหมโคตร :: 0935057668</option><option value="BNT 3BB MA :: CM3BBBNT.NKI02 :: สุขสรร ธุระตา :: 0935058662">CM3BBBNT.NKI02 :: สุขสรร ธุระตา :: 0935058662</option><option value="BNT 3BB MA :: CM3BBBNT.SNK01 :: ยุทธศาสตร์ แสนจันทร์ :: 0935061739">CM3BBBNT.SNK01 :: ยุทธศาสตร์ แสนจันทร์ :: 0935061739</option><option value="BNT 3BB MA :: CM3BBBNT.SNK02 :: ธีรเทพ อ่อนโสภา :: 0935064595">CM3BBBNT.SNK02 :: ธีรเทพ อ่อนโสภา :: 0935064595</option><option value="BNT 3BB MA :: CM3BBBNT.NPM01 :: วัชรชัย กางตัน :: 0935058796">CM3BBBNT.NPM01 :: วัชรชัย กางตัน :: 0935058796</option><option value="BNT 3BB MA :: CM3BBBNT.NPM02 :: พรเสก สุภาพรม :: 0935059308">CM3BBBNT.NPM02 :: พรเสก สุภาพรม :: 0935059308</option></optgroup></select><label class="field-label">ข้อมูลใบงาน OSP จาก TTSM</label><textarea id="ospText" class="input-area" rows="10" placeholder="วางใบงาน OSP จาก TTSM"></textarea><div class="top-btn-group"><button onclick="parseOSP()" class="btn-top btn-primary">📥 แปลงข้อมูล</button><button onclick="copyOSPReport()" class="btn-top btn-success">📋 คัดลอกรายงาน</button><button onclick="clearOSP()" class="btn-top btn-danger">🗑 Clear</button></div><label class="field-label">รายงาน OSP ที่แปลงแล้ว</label><textarea id="ospReport" class="output-area" rows="35"></textarea></div><div class="footer">NQM CONTROL CENTER</div>
 <script>
 const SITE_API_URL='https://script.google.com/macros/s/AKfycbyKED88K86X4eu2ycnl1ib0VY74iheDAWInvrRrQU7zarDu2fB_zNKTaW_TN6DGvAkxzw/exec';
-
-function checkFactoryAuth(){
-  const auth=JSON.parse(localStorage.getItem('factoryAuth'));
-  if(!auth){location.replace('https://pongthepstar8-web.github.io/tool-launcher/');return false;}
-  const expireTime=8*60*60*1000;
-  if(Date.now()-auth.loginTime>expireTime){localStorage.clear();location.replace('https://pongthepstar8-web.github.io/tool-launcher/');return false;}
-  return true;
-}
+function checkFactoryAuth(){const auth=JSON.parse(localStorage.getItem('factoryAuth'));if(!auth){location.replace('https://pongthepstar8-web.github.io/tool-launcher/');return false}const expireTime=8*60*60*1000;if(Date.now()-auth.loginTime>expireTime){localStorage.clear();location.replace('https://pongthepstar8-web.github.io/tool-launcher/');return false}return true}
 checkFactoryAuth();
-
-async function getSiteCoordsFromTitle(title){
-  if(!title||SITE_API_URL.includes('PASTE_YOUR'))return[];
-  try{
-    const response=await fetch(SITE_API_URL+'?action=siteCoordByTitle&title='+encodeURIComponent(title));
-    const data=await response.json();
-    return data.ok&&Array.isArray(data.matches)?data.matches:[];
-  }catch(error){console.error('ไม่สามารถดึงพิกัด SITE_NAME:',error);return[];}
-}
-
-function coordinateKey(lat,lng){return Number(lat).toFixed(6)+','+Number(lng).toFixed(6);}
-
-function normalizeGpsCode(rawName){
-  const text=String(rawName||'').toUpperCase();
-  const match=text.match(/(?:^|[_\/\-])((?:FT|SP)\d+_\d+)(?:$|[_\/\-])/i)||text.match(/\b((?:FT|SP)\d+_\d+)\b/i);
-  return match?match[1].toUpperCase():'';
-}
-
-function extractGpsLocations(text){
-  const clean=String(text||'').replace(/\r/g,' ');
-  const locations=[];
-  const seen=new Set();
-  const gpsRegex=/((?:FT|SP)\d+_\d+)\s*(?:[:=]|[\[(])?\s*(-?\d{1,2}(?:\.\d+)?)\s*,\s*(-?\d{1,3}(?:\.\d+)?)\s*[\])]?/gi;
-  let match;
-  while((match=gpsRegex.exec(clean))!==null){
-    const code=match[1].toUpperCase();
-    const latText=match[2];
-    const lngText=match[3];
-    const key=code+'|'+coordinateKey(latText,lngText);
-    if(seen.has(key))continue;
-    seen.add(key);
-    locations.push({siteCode:code,latText,lngText,lat:Number(latText),lng:Number(lngText)});
-  }
-  return locations;
-}
-
-function getTitleGps(title){
-  const direct=extractGpsLocations(title);
-  return{
-    direct,
-    lines:direct.map(item=>`📍 GPS : ${item.siteCode} : ${item.latText},${item.lngText}`),
-    keys:new Set(direct.map(item=>coordinateKey(item.lat,item.lng))),
-    names:new Set(direct.map(item=>item.siteCode))
-  };
-}
-
-function extractMainSiteCode(title){
-  const match=String(title||'').match(/^\s*(\d{4}_\d{3})(?=-|\b)/);
-  return match?match[1]:'';
-}
-
-function mergeGps(titleGps,siteMatches,title){
-  const lines=[];
-  const usedKeys=new Set();
-  const usedNames=new Set();
-  const mainSiteCode=extractMainSiteCode(title);
-
-  const normalizedApi=(siteMatches||[]).map(item=>{
-    const lat=Number(item.lat),lng=Number(item.lng);
-    const siteName=String(item.siteName||item.name||'').trim();
-    const code=normalizeGpsCode(siteName)||siteName||mainSiteCode||'SITE';
-    return{lat,lng,code};
-  }).filter(item=>Number.isFinite(item.lat)&&Number.isFinite(item.lng));
-
-  normalizedApi.sort((a,b)=>{
-    const aMain=a.code.toUpperCase()===mainSiteCode.toUpperCase()?0:1;
-    const bMain=b.code.toUpperCase()===mainSiteCode.toUpperCase()?0:1;
-    return aMain-bMain;
-  });
-
-  normalizedApi.forEach(item=>{
-    const key=coordinateKey(item.lat,item.lng);
-    const nameKey=item.code.toUpperCase();
-    if(usedKeys.has(key)||usedNames.has(nameKey))return;
-    usedKeys.add(key);usedNames.add(nameKey);
-    lines.push(`📍 GPS : ${item.code} : ${item.lat},${item.lng}`);
-  });
-
-  (titleGps.direct||[]).forEach(item=>{
-    const key=coordinateKey(item.lat,item.lng);
-    const nameKey=item.siteCode.toUpperCase();
-    if(usedKeys.has(key)||usedNames.has(nameKey))return;
-    usedKeys.add(key);usedNames.add(nameKey);
-    lines.push(`📍 GPS : ${item.siteCode} : ${item.latText},${item.lngText}`);
-  });
-
-  return lines.join('\n');
-}
-
-function extractField(text,label,nextLabels){
-  const escaped=label.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
-  const next=nextLabels.map(x=>x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|');
-  const regex=new RegExp(escaped+'\\s*:\\s*([\\s\\S]*?)(?=\\n\\s*(?:'+next+')\\s*:|$)','i');
-  const match=text.match(regex);
-  return match?match[1].replace(/\n/g,' ').replace(/\s+/g,' ').trim():'';
-}
-
-async function parseOSP(){
-  const team=document.getElementById('teamSelect').value;
-  const reportTitle=team.startsWith('BNT 3BB MA')?'👷 BNT 3BB MA':'👷 OSP OUTSOURCING NQM';
-  const text=document.getElementById('ospText').value;
-  const job=(text.match(/JB\d{2}-\d+/i)||[''])[0];
-  const title=extractField(text,'Title',['Priority','Assign Date','To be Finish before','JB ID']);
-  const priority=(text.match(/Priority\s*:\s*(.+)/i)||['',''])[1].trim();
-  const titleUpper=title.toUpperCase();
-  const hasHighLoss=/\bHIGH\s*LOS(?:S)?\b/i.test(title)||titleUpper.includes('POWERHIGHLOSS');
-  const isSplitter=titleUpper.includes('SPLITTER');
-  const isPon=titleUpper.includes('PON');
-  const hasWeakSignal=/ค่าสัญญาณอ่อน|สัญญาณอ่อน|ค่าแสงต่ำ/i.test(title)||/POWER\s*(?:ต่ำ|อ่อน)/i.test(title);
-  const hasRequiredSignal=/ต้องการค่าสัญญาณดีกว่า\s*-?\d+(?:\.\d+)?\s*dBm/i.test(title);
-  let issue='เข้าตรวจสอบแก้ไขเหตุขัดข้อง';
-  if(titleUpper.includes('METRONET')&&hasHighLoss)issue='เข้าตรวจสอบ Metronet High Loss';
-  else if(titleUpper.includes('METRONET')&&titleUpper.includes('CRC ERROR'))issue='เข้าตรวจสอบ Metronet CRC Error';
-  else if(titleUpper.includes('ERPS')&&titleUpper.includes('LOOP BROKEN'))issue='เข้าตรวจสอบ ERPS Loop Broken';
-  else if(titleUpper.includes('LINK DOWN'))issue='เข้าตรวจสอบ Link Down';
-  else if(isSplitter&&(hasHighLoss||hasWeakSignal||hasRequiredSignal||titleUpper.includes('ค่า POWER ที่ตู้สูง'.toUpperCase())))issue='เข้าตรวจสอบ Splitter High Loss';
-  else if(isPon&&(hasHighLoss||hasWeakSignal))issue='เข้าตรวจสอบ PON High Loss';
-  else if(hasHighLoss||hasWeakSignal)issue='เข้าตรวจสอบ High Loss';
-  else if(isPon&&titleUpper.includes('DOWN'))issue='เข้าตรวจสอบ PON Down';
-  else if(isSplitter&&titleUpper.includes('DOWN'))issue='เข้าตรวจสอบ Splitter Down';
-  const rxMatch=title.match(/Rx\s*[-:]\s*(-?\d+\.?\d*)/i);
-  if(rxMatch&&Number(rxMatch[1])<=-29){if(titleUpper.includes('METRONET'))issue='เข้าตรวจสอบ Metronet High Loss';else if(isSplitter)issue='เข้าตรวจสอบ Splitter High Loss';else if(isPon)issue='เข้าตรวจสอบ PON High Loss';else issue='เข้าตรวจสอบ High Loss';}
-  const start=(text.match(/Assign Date\s*:\s*(.+)/i)||['',''])[1].trim();
-  const finish=(text.match(/To be Finish before\s*:\s*(.+)/i)||['',''])[1].trim();
-  const siteMatches=await getSiteCoordsFromTitle(title);
-  const gps=mergeGps(getTitleGps(title),siteMatches,title);
-  const assignTime=new Date().toLocaleString('en-GB',{day:'2-digit',month:'short',year:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false}).replace(',','').replace(/ /g,'-').replace(/-(\d{2}:\d{2})$/,' $1');
-  const gpsSection=gps?gps:'📍 GPS : ไม่พบพิกัดใน Title / API';
-  const report=`${reportTitle}\nTEAM :: ${team||'[เลือกทีม]'}\n━━━━━━━━━━━━━━━━━━━━━━\nใบงานที่ :: [ระบุ]\nJB ID : ${job}\nTitle : ${title}\nPriority : ${priority}\n${issue}\n${gpsSection}\n*รายละเอียด เช่น แผนที่ Igis จะส่งใน เมนู OSP บน TTSM ครับ\n━━━━━━━━━━━━━━━━━━━━━━\n:: ใบงานเริ่มต้น : ${start}\n:: ใบงานเสร็จสิ้น : ${finish}\n:: จ่ายงาน : ${assignTime}\n:: รับงาน : [ระบุ]\n:: เดินทาง : [ระบุ]\n:: ระยะทาง : [ระบุ] km.\n:: On Site : [ระบุ]\n━━━━━━━━━━━━━━━━━━━━━━\n:: ผล test OTDR : [ระบุ]\n:: รายละเอียดเพิ่มเติม : [ระบุ]\n:: เจอแผล : [ระบุ]\n:: สาเหตุเสีย : [ระบุ]\n:: เริ่มแก้ไข : [ระบุ]\n:: แก้ไขโดย : [ระบุ]\n━━━━━━━━━━━━━━━━━━━━━━\n:: เริ่มตัดต่อหัวที่ 1 :\n:: พิกัดหัวต่อที่ 1 :\n:: เริ่มตัดต่อหัวที่ 2 :\n:: พิกัดหัวต่อที่ 2 :\n:: เริ่มตัดต่อหัวที่ 3 :\n:: พิกัดหัวต่อที่ 3 :\n:: เริ่มตัดต่อหัวที่ 4 :\n:: พิกัดหัวต่อที่ 4 :\n━━━━━━━━━━━━━━━━━━━━━━\n:: ไม่มี Alarm (Done Job) :\n:: โยกคอร์ใช้งาน :\n:: สาเหตุล่าช้า :\n━━━━━━━━━━━━━━━━━━━━━━\n📦 รายการ Material ที่ใช้งาน\nCable ARSS 12 core =\nClosure 12 core = 2\nB-LASHED Cable Support =\nProtective sleeve =\nPVC TAPE =\nPreformed Guy Grip Deadend =\nPreformed (ปีกนก) =\nMachine Bolt 5/8\" x 12\" =\nPatch cord =\nPigtail =\nConnector =`;
-  document.getElementById('ospReport').value=report;
-}
-
-function parseText(){
-  const text=document.getElementById('rawText').value;
-  const job=(text.match(/JB\d{2}-\d+/i)||[''])[0];
-  const title=extractField(text,'Title',['JB ID','Priority','Assign To']);
-  const name=(text.match(/Assign To\s*:\s*(.+)/i)||['',''])[1].trim();
-  const tel=((text.split(/Assign To/i)[1]||'').match(/0[689]\d{8}/)||[''])[0];
-  const created=(text.match(/Assign Date\s*:\s*(.+)/i)||['',''])[1].trim();
-  const finish=(text.match(/To be Finish before\s*:\s*(.+)/i)||['',''])[1].trim();
-  const priority=(text.match(/Priority\s*:\s*(.+)/i)||['',''])[1].trim();
-  const problemType=(text.match(/Problem Type\s*:\s*(.+)/i)||['',''])[1].trim();
-  const problemService=(text.match(/Problem Service\s*:\s*(.+)/i)||['',''])[1].trim();
-  const subsystem=(text.match(/Subsystem\s*:\s*(.+)/i)||['',''])[1].trim();
-  const assignBy=(text.match(/Assign by\s*:\s*([\s\S]*?)Telephone\s*:/i)||['',''])[1].trim();
-  document.getElementById('edsReport').value=`📋 Update\nZone : [ระบุ UBN/KKN]\nJOB : ${job}\nTitle : ${title}\n━━━━━━━━━━━━━━━━━━\nAssign To : ${name}\nTel. : ${tel}\n━━━━━━━━━━━━━━━━━━\n:: Priority : ${priority}\n:: Subsystem : ${subsystem}\n:: Problem Type : ${problemType}\n:: Problem Service : ${problemService}\n:: Created : ${created}\n:: Finish : ${finish}\n:: Assign By : ${assignBy}\n━━━━━━━━━━━━━━━━━━\n:: Accept(Time) : [ระบุเวลา]\n:: Depart(Time) : [ระบุเวลา]\n:: เดินทาง : [ระบุระยะทาง] km.\n━━━━━━━━━━━━━━━━━━\n:: On Site : [ระบุเวลา]\n:: (เจอแผล) : [ระบุ]\n:: สาเหตุเสีย : [ระบุ]\n:: Done : [ระบุ]`;
-}
-
-async function copyTextFrom(id,message){try{await navigator.clipboard.writeText(document.getElementById(id).value);alert(message);}catch{const box=document.getElementById(id);box.select();document.execCommand('copy');alert(message);}}
-function copyOSPReport(){copyTextFrom('ospReport','✅ คัดลอกรายงานแล้ว');}
-function copyEDSReport(){copyTextFrom('edsReport','✅ คัดลอกรายงาน EDS แล้ว');}
-function clearOSP(){document.getElementById('teamSelect').selectedIndex=0;document.getElementById('ospText').value='';document.getElementById('ospReport').value='';}
-function clearEDS(){document.getElementById('rawText').value='';document.getElementById('edsReport').value='';}
-function showPage(pageId,btn){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(pageId).classList.add('active');document.querySelectorAll('.tab-btn').forEach(t=>t.classList.remove('active'));btn.classList.add('active');}
-</script>
-</body>
-</html>
+function getSiteCodeVariants(value){const variants=new Set();const text=String(value||'');variants.add(text);for(const match of text.matchAll(/(\d{4})[-_](\d{1,3})/g)){const area=match[1],node=String(Number(match[2])),dash=`${area}-${node}`,underscore=`${area}_${node.padStart(3,'0')}`;variants.add(dash);variants.add(underscore);variants.add(text.replace(match[0],dash));variants.add(text.replace(match[0],underscore))}return [...variants]}
+async function getSiteCoordsFromTitle(title){if(!title||SITE_API_URL.includes('PASTE_YOUR'))return[];const queries=getSiteCodeVariants(title);const all=[];const seen=new Set();for(const query of queries){try{const response=await fetch(SITE_API_URL+'?action=siteCoordByTitle&title='+encodeURIComponent(query));const data=await response.json();const matches=data.ok&&Array.isArray(data.matches)?data.matches:[];for(const item of matches){const key=[String(item.siteName||item.name||'').toUpperCase(),Number(item.lat).toFixed(7),Number(item.lng).toFixed(7)].join('|');if(!seen.has(key)){seen.add(key);all.push(item)}}}catch(error){console.error('ไม่สามารถดึงพิกัด SITE_NAME:',query,error)}}return all}
+function coordinateKey(lat,lng){return Number(lat).toFixed(6)+','+Number(lng).toFixed(6)}
+function normalizeGpsCode(rawName){const text=String(rawName||'').toUpperCase();const match=text.match(/(?:^|[_\/\-])((?:FT|SP)\d+_\d+)(?:$|[_\/\-])/i)||text.match(/\b((?:FT|SP)\d+_\d+)\b/i);return match?match[1].toUpperCase():''}
+function extractGpsLocations(text){const clean=String(text||'').replace(/\r/g,' '),locations=[],seen=new Set();const regex=/((?:FT|SP)\d+_\d+)\s*(?:[:=]|[\[(])?\s*(-?\d{1,2}(?:\.\d+)?)\s*,\s*(-?\d{1,3}(?:\.\d+)?)\s*[\])]?/gi;let m;while((m=regex.exec(clean))!==null){const code=m[1].toUpperCase(),latText=m[2],lngText=m[3],key=code+'|'+coordinateKey(latText,lngText);if(seen.has(key))continue;seen.add(key);locations.push({siteCode:code,latText,lngText,lat:Number(latText),lng:Number(lngText)})}return locations}
+function getTitleGps(title){const direct=extractGpsLocations(title);return{direct,keys:new Set(direct.map(x=>coordinateKey(x.lat,x.lng))),names:new Set(direct.map(x=>x.siteCode))}}
+function extractMainSiteCode(title){const m=String(title||'').match(/^\s*(\d{4})[-_](\d{1,3})(?=-|\b)/);return m?`${m[1]}_${m[2].padStart(3,'0')}`:''}
+function mergeGps(titleGps,siteMatches,title){const lines=[],usedKeys=new Set(),usedNames=new Set(),main=extractMainSiteCode(title);const api=(siteMatches||[]).map(item=>{const lat=Number(item.lat),lng=Number(item.lng),siteName=String(item.siteName||item.name||'').trim(),code=normalizeGpsCode(siteName)||siteName||main||'SITE';return{lat,lng,code}}).filter(x=>Number.isFinite(x.lat)&&Number.isFinite(x.lng));api.sort((a,b)=>(a.code.toUpperCase()===main.toUpperCase()?0:1)-(b.code.toUpperCase()===main.toUpperCase()?0:1));for(const item of api){const key=coordinateKey(item.lat,item.lng),name=item.code.toUpperCase();if(usedKeys.has(key)||usedNames.has(name))continue;usedKeys.add(key);usedNames.add(name);lines.push(`📍 GPS : ${item.code} : ${item.lat},${item.lng}`)}for(const item of titleGps.direct||[]){const key=coordinateKey(item.lat,item.lng),name=item.siteCode.toUpperCase();if(usedKeys.has(key)||usedNames.has(name))continue;usedKeys.add(key);usedNames.add(name);lines.push(`📍 GPS : ${item.siteCode} : ${item.latText},${item.lngText}`)}return lines.join('\n')}
+function extractField(text,label,nextLabels){const esc=label.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),next=nextLabels.map(x=>x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|'),regex=new RegExp(esc+'\\s*:\\s*([\\s\\S]*?)(?=\\n\\s*(?:'+next+')\\s*:|$)','i'),m=text.match(regex);return m?m[1].replace(/\n/g,' ').replace(/\s+/g,' ').trim():''}
+async function parseOSP(){const team=document.getElementById('teamSelect').value,reportTitle=team.startsWith('BNT 3BB MA')?'👷 BNT 3BB MA':'👷 OSP OUTSOURCING NQM',text=document.getElementById('ospText').value,job=(text.match(/JB\d{2}-\d+/i)||[''])[0],title=extractField(text,'Title',['Priority','Assign Date','To be Finish before','JB ID']),priority=(text.match(/Priority\s*:\s*(.+)/i)||['',''])[1].trim(),upper=title.toUpperCase(),high=/\bHIGH\s*LOS(?:S)?\b/i.test(title)||upper.includes('POWERHIGHLOSS'),splitter=upper.includes('SPLITTER'),pon=upper.includes('PON'),weak=/ค่าสัญญาณอ่อน|สัญญาณอ่อน|ค่าแสงต่ำ/i.test(title)||/POWER\s*(?:ต่ำ|อ่อน)/i.test(title),required=/ต้องการค่าสัญญาณดีกว่า\s*-?\d+(?:\.\d+)?\s*dBm/i.test(title);let issue='เข้าตรวจสอบแก้ไขเหตุขัดข้อง';if(upper.includes('METRONET')&&high)issue='เข้าตรวจสอบ Metronet High Loss';else if(upper.includes('METRONET')&&upper.includes('CRC ERROR'))issue='เข้าตรวจสอบ Metronet CRC Error';else if(upper.includes('ERPS')&&upper.includes('LOOP BROKEN'))issue='เข้าตรวจสอบ ERPS Loop Broken';else if(upper.includes('LINK DOWN'))issue='เข้าตรวจสอบ Link Down';else if(splitter&&(high||weak||required||upper.includes('ค่า POWER ที่ตู้สูง'.toUpperCase())))issue='เข้าตรวจสอบ Splitter High Loss';else if(pon&&(high||weak))issue='เข้าตรวจสอบ PON High Loss';else if(high||weak)issue='เข้าตรวจสอบ High Loss';else if(pon&&upper.includes('DOWN'))issue='เข้าตรวจสอบ PON Down';else if(splitter&&upper.includes('DOWN'))issue='เข้าตรวจสอบ Splitter Down';const start=(text.match(/Assign Date\s*:\s*(.+)/i)||['',''])[1].trim(),finish=(text.match(/To be Finish before\s*:\s*(.+)/i)||['',''])[1].trim(),siteMatches=await getSiteCoordsFromTitle(title),gps=mergeGps(getTitleGps(title),siteMatches,title),assignTime=new Date().toLocaleString('en-GB',{day:'2-digit',month:'short',year:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false}).replace(',','').replace(/ /g,'-').replace(/-(\d{2}:\d{2})$/,' $1'),gpsSection=gps||'📍 GPS : ไม่พบพิกัดใน Title / API';document.getElementById('ospReport').value=`${reportTitle}\nTEAM :: ${team||'[เลือกทีม]'}\n━━━━━━━━━━━━━━━━━━━━━━\nใบงานที่ :: [ระบุ]\nJB ID : ${job}\nTitle : ${title}\nPriority : ${priority}\n${issue}\n${gpsSection}\n*รายละเอียด เช่น แผนที่ Igis จะส่งใน เมนู OSP บน TTSM ครับ\n━━━━━━━━━━━━━━━━━━━━━━\n:: ใบงานเริ่มต้น : ${start}\n:: ใบงานเสร็จสิ้น : ${finish}\n:: จ่ายงาน : ${assignTime}\n:: รับงาน : [ระบุ]\n:: เดินทาง : [ระบุ]\n:: ระยะทาง : [ระบุ] km.\n:: On Site : [ระบุ]\n━━━━━━━━━━━━━━━━━━━━━━\n:: ผล test OTDR : [ระบุ]\n:: รายละเอียดเพิ่มเติม : [ระบุ]\n:: เจอแผล : [ระบุ]\n:: สาเหตุเสีย : [ระบุ]\n:: เริ่มแก้ไข : [ระบุ]\n:: แก้ไขโดย : [ระบุ]\n━━━━━━━━━━━━━━━━━━━━━━\n:: เริ่มตัดต่อหัวที่ 1 :\n:: พิกัดหัวต่อที่ 1 :\n:: เริ่มตัดต่อหัวที่ 2 :\n:: พิกัดหัวต่อที่ 2 :\n:: เริ่มตัดต่อหัวที่ 3 :\n:: พิกัดหัวต่อที่ 3 :\n:: เริ่มตัดต่อหัวที่ 4 :\n:: พิกัดหัวต่อที่ 4 :\n━━━━━━━━━━━━━━━━━━━━━━\n:: ไม่มี Alarm (Done Job) :\n:: โยกคอร์ใช้งาน :\n:: สาเหตุล่าช้า :\n━━━━━━━━━━━━━━━━━━━━━━\n📦 รายการ Material ที่ใช้งาน\nCable ARSS 12 core =\nClosure 12 core = 2\nB-LASHED Cable Support =\nProtective sleeve =\nPVC TAPE =\nPreformed Guy Grip Deadend =\nPreformed (ปีกนก) =\nMachine Bolt 5/8\" x 12\" =\nPatch cord =\nPigtail =\nConnector =`}
+function parseText(){const text=document.getElementById('rawText').value,job=(text.match(/JB\d{2}-\d+/i)||[''])[0],title=extractField(text,'Title',['JB ID','Priority','Assign To']),name=(text.match(/Assign To\s*:\s*(.+)/i)||['',''])[1].trim(),tel=((text.split(/Assign To/i)[1]||'').match(/0[689]\d{8}/)||[''])[0],created=(text.match(/Assign Date\s*:\s*(.+)/i)||['',''])[1].trim(),finish=(text.match(/To be Finish before\s*:\s*(.+)/i)||['',''])[1].trim(),priority=(text.match(/Priority\s*:\s*(.+)/i)||['',''])[1].trim(),problemType=(text.match(/Problem Type\s*:\s*(.+)/i)||['',''])[1].trim(),problemService=(text.match(/Problem Service\s*:\s*(.+)/i)||['',''])[1].trim(),subsystem=(text.match(/Subsystem\s*:\s*(.+)/i)||['',''])[1].trim(),assignBy=(text.match(/Assign by\s*:\s*([\s\S]*?)Telephone\s*:/i)||['',''])[1].trim();document.getElementById('edsReport').value=`📋 Update\nZone : [ระบุ UBN/KKN]\nJOB : ${job}\nTitle : ${title}\n━━━━━━━━━━━━━━━━━━\nAssign To : ${name}\nTel. : ${tel}\n━━━━━━━━━━━━━━━━━━\n:: Priority : ${priority}\n:: Subsystem : ${subsystem}\n:: Problem Type : ${problemType}\n:: Problem Service : ${problemService}\n:: Created : ${created}\n:: Finish : ${finish}\n:: Assign By : ${assignBy}\n━━━━━━━━━━━━━━━━━━\n:: Accept(Time) : [ระบุเวลา]\n:: Depart(Time) : [ระบุเวลา]\n:: เดินทาง : [ระบุระยะทาง] km.\n━━━━━━━━━━━━━━━━━━\n:: On Site : [ระบุเวลา]\n:: (เจอแผล) : [ระบุ]\n:: สาเหตุเสีย : [ระบุ]\n:: Done : [ระบุ]`}
+async function copyTextFrom(id,message){try{await navigator.clipboard.writeText(document.getElementById(id).value);alert(message)}catch{const box=document.getElementById(id);box.select();document.execCommand('copy');alert(message)}}function copyOSPReport(){copyTextFrom('ospReport','✅ คัดลอกรายงานแล้ว')}function copyEDSReport(){copyTextFrom('edsReport','✅ คัดลอกรายงาน EDS แล้ว')}function clearOSP(){document.getElementById('teamSelect').selectedIndex=0;document.getElementById('ospText').value='';document.getElementById('ospReport').value=''}function clearEDS(){document.getElementById('rawText').value='';document.getElementById('edsReport').value=''}function showPage(pageId,btn){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(pageId).classList.add('active');document.querySelectorAll('.tab-btn').forEach(t=>t.classList.remove('active'));btn.classList.add('active')}
+</script></body></html>
