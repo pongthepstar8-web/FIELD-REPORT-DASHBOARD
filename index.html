@@ -211,7 +211,7 @@ function mergeGps(titleGps,siteMatches,title){
     lines.push(`📍 GPS : ${item.siteCode} : ${item.latText},${item.lngText}`);
   });
 
-  return lines.join('\n\n');
+  return lines.join('\n');
 }
 
 function extractField(text,label,nextLabels){
