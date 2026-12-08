@@ -124,7 +124,7 @@ function checkFactoryAuth(){
   if(Date.now()-auth.loginTime>expireTime){localStorage.clear();location.replace('https://pongthepstar8-web.github.io/tool-launcher/');return false;}
   return true;
 }
-checkFactoryAuth();
+//checkFactoryAuth();
 
 async function getSiteCoordsFromTitle(title){
   if(!title||SITE_API_URL.includes('PASTE_YOUR'))return[];
