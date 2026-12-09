@@ -312,7 +312,9 @@
       const priority = (text.match(/Priority\s*:\s*(.+)/i) || ['', ''])[1].trim();
       const titleUpper = title.toUpperCase();
       const hasHighLoss = /\bHIGH\s*LOS(?:S)?\b/i.test(title) || titleUpper.includes('POWERHIGHLOSS');
-      const hasAllPortLoss = /(?:เนื่องจาก\s*)?ค่าลอสทุกพอร์ต/i.test(title);
+      const hasAllPortLoss = /(?:เนื่องจาก\s*)?ค่า\s*ลอส\s*ทุก\s*พอร์ต/i.test(title);
+      const hasWeakSignal = /ค่า\s*สัญญาณ\s*อ่อน|สัญญาณ\s*อ่อน|ค่า\s*แสง\s*ต่ำ/i.test(title) || /POWER\s*(?:ต่ำ|อ่อน)/i.test(title);
+      const hasRequiredSignal = /ต้องการ\s*ค่า\s*สัญญาณ\s*ดีกว่า\s*-?\d+(?:\.\d+)?\s*DBM/i.test(titleUpper);
       const isSplitter = titleUpper.includes('SPLITTER');
       const isPon = titleUpper.includes('PON');
       let issue = 'เข้าตรวจสอบแก้ไขเหตุขัดข้อง';
@@ -321,9 +323,9 @@
       else if (titleUpper.includes('METRONET') && titleUpper.includes('CRC ERROR')) issue = 'เข้าตรวจสอบ Metronet CRC Error';
       else if (titleUpper.includes('ERPS') && titleUpper.includes('LOOP BROKEN')) issue = 'เข้าตรวจสอบ ERPS Loop Broken';
       else if (titleUpper.includes('LINK DOWN')) issue = 'เข้าตรวจสอบ Link Down';
-      else if (isSplitter && (hasHighLoss || hasAllPortLoss || titleUpper.includes('ค่า POWER ที่ตู้สูง'.toUpperCase()))) issue = 'เข้าตรวจสอบ Splitter High Loss';
-      else if (isPon && hasHighLoss) issue = 'เข้าตรวจสอบ PON High Loss';
-      else if (hasHighLoss) issue = 'เข้าตรวจสอบ High Loss';
+      else if (isSplitter && (hasHighLoss || hasAllPortLoss || hasWeakSignal || hasRequiredSignal || titleUpper.includes('ค่า POWER ที่ตู้สูง'.toUpperCase()))) issue = 'เข้าตรวจสอบ Splitter High Loss';
+      else if (isPon && (hasHighLoss || hasWeakSignal || hasRequiredSignal)) issue = 'เข้าตรวจสอบ PON High Loss';
+      else if (hasHighLoss || hasWeakSignal || hasRequiredSignal) issue = 'เข้าตรวจสอบ High Loss';
       else if (isPon && titleUpper.includes('DOWN')) issue = 'เข้าตรวจสอบ PON Down';
       else if (isSplitter && titleUpper.includes('DOWN')) issue = 'เข้าตรวจสอบ Splitter Down';
 
