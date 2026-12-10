@@ -248,20 +248,18 @@
         ...segment.matchAll(/([A-Z]{2,}\d{3,}-\d{2,})/gi)
       ];
       if (deviceMatches.length) {
-        return deviceMatches[deviceMatches.length - 1][1];
+        return deviceMatches[deviceMatches.length - 1][1].toUpperCase();
       }
 
-      // Splitter เช่น 3807_169_00/03_SP030_3210707
+      // เอาเฉพาะ SP/FT และหมายเลขท้าย เช่น SP030_3210707
       const splitterMatches = [
-        ...segment.matchAll(/(\d{4}_\d{3}_\d{2}\/\d{2}_(?:SP|FT)\d+_\d+)/gi)
+        ...segment.matchAll(/((?:SP|FT)\d+_\d+)/gi)
       ];
       if (splitterMatches.length) {
-        return splitterMatches[splitterMatches.length - 1][1];
+        return splitterMatches[splitterMatches.length - 1][1].toUpperCase();
       }
 
-      // ชื่อจุดทั่วไปที่วางชิดหน้าวงเล็บหรือวงเล็บเหลี่ยม
-      const genericMatch = segment.match(/([A-Z0-9_\/-]+)\s*$/i);
-      return genericMatch ? genericMatch[1] : 'GPS';
+      return 'GPS';
     }
 
     function getTitleGps(title) {
@@ -286,7 +284,7 @@
         keys.add(coordinateKey(lat, lng));
         names.add(pointName.toUpperCase());
 
-        return `📍 ${pointName} : ${latText},${lngText}`;
+        return `📍 GPS : ${pointName} : ${latText},${lngText}`;
       });
 
       return { lines, keys, names };
