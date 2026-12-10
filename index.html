@@ -239,23 +239,57 @@
       return Number(lat).toFixed(6) + ',' + Number(lng).toFixed(6);
     }
 
+    function getGpsPointName(title, coordinateIndex) {
+      const before = title.slice(0, coordinateIndex);
+      const segment = before.split(/::|\[NOTE\]|\||,/i).pop().trim();
+
+      // ชื่ออุปกรณ์ปลายทาง เช่น BUN0076-060
+      const deviceMatches = [
+        ...segment.matchAll(/([A-Z]{2,}\d{3,}-\d{2,})/gi)
+      ];
+      if (deviceMatches.length) {
+        return deviceMatches[deviceMatches.length - 1][1];
+      }
+
+      // Splitter เช่น 3807_169_00/03_SP030_3210707
+      const splitterMatches = [
+        ...segment.matchAll(/(\d{4}_\d{3}_\d{2}\/\d{2}_(?:SP|FT)\d+_\d+)/gi)
+      ];
+      if (splitterMatches.length) {
+        return splitterMatches[splitterMatches.length - 1][1];
+      }
+
+      // ชื่อจุดทั่วไปที่วางชิดหน้าวงเล็บหรือวงเล็บเหลี่ยม
+      const genericMatch = segment.match(/([A-Z0-9_\/-]+)\s*$/i);
+      return genericMatch ? genericMatch[1] : 'GPS';
+    }
+
     function getTitleGps(title) {
       const keys = new Set();
-      const matches = [...title.matchAll(/([A-Z0-9_\/-]+)?[\[\(]\s*(-?\d+(?:\.\d+)?)\s*,\s*(-?\d+(?:\.\d+)?)\s*[\]\)]/gi)];
+      const names = new Set();
+      const coordinateRegex = /[\[\(]\s*(-?\d+(?:\.\d+)?)\s*,\s*(-?\d+(?:\.\d+)?)\s*[\]\)]/g;
+      const matches = [...title.matchAll(coordinateRegex)];
+
       const lines = matches.map(match => {
-        const pointName = match[1] || 'GPS';
-        let lat = Number(match[2]);
-        let lng = Number(match[3]);
-        let latText = match[2];
-        let lngText = match[3];
+        const pointName = getGpsPointName(title, match.index);
+        let lat = Number(match[1]);
+        let lng = Number(match[2]);
+        let latText = match[1];
+        let lngText = match[2];
+
+        // รองรับต้นทางแบบ Longitude,Latitude
         if (Math.abs(lat) > 90 && Math.abs(lng) <= 90) {
           [lat, lng] = [lng, lat];
           [latText, lngText] = [lngText, latText];
         }
+
         keys.add(coordinateKey(lat, lng));
+        names.add(pointName.toUpperCase());
+
         return `📍 ${pointName} : ${latText},${lngText}`;
       });
-      return { lines, keys };
+
+      return { lines, keys, names };
     }
 
     function mergeGps(titleGps, siteMatches) {
