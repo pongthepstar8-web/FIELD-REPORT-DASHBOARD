@@ -44,29 +44,49 @@ function getFieldValue(text,label,nextLabels){
   const match=String(text||'').match(new RegExp(pattern,'i'));
   return match?match[1].replace(/\r/g,' ').replace(/\n+/g,' ').replace(/\s+/g,' ').trim():'';
 }
+function detectZoneFromText(text,title){
+  const source=(String(text||'')+' '+String(title||'')).toUpperCase();
+  const provinceZones=[
+    ['UDN',/อุดรธานี|\bUDN\b|OX_30(?:02|03|04|05|06|07|08|09|10|11|12|13|14|15|16|17|18|19|20|21|22|23|24|25|26|27|28|29|30|31|32|33)_/i],
+    ['UBN',/อุบลราชธานี|\bUBN\b/i],
+    ['KKN',/ขอนแก่น|\bKKN\b/i],
+    ['SSK',/ศรีสะเกษ|\bSSK\b/i],
+    ['BKN',/บึงกาฬ|\bBKN\b/i],
+    ['LEI',/จังหวัดเลย|\bLEI\b/i],
+    ['NKI',/หนองคาย|\bNKI\b/i],
+    ['SNK',/สกลนคร|\bSNK\b/i],
+    ['NPM',/นครพนม|\bNPM\b/i]
+  ];
+  for(const [zone,pattern] of provinceZones){
+    if(pattern.test(source))return zone;
+  }
+  return 'ระบุ';
+}
 function parseText(){
   const text=rawText.value;
-  const labels=['Title','JB ID','Priority','Assign To','Telephone','Assign Date','To be Finish before','Affected Region','Expand Date','Network Group','Subsystem','Problem Type','Configuration Update','Problem Service','Assign by'];
+  const labels=['Title','JB ID','Priority','Assign To','Telephone','Assign Date','To be Finish before','Affected Region','Expand Date','Network Group','Subsystem','Problem Type','Configuration Update','Problem Service','Assign by','Create by','Region','To be Initiate at','Inter Region'];
+  const nextFor=label=>labels.filter(x=>x!==label);
   const job=(text.match(/JB\d{2}-\d+/i)||[''])[0];
-  const title=getFieldValue(text,'Title',labels.filter(x=>x!=='Title'));
-  const name=getFieldValue(text,'Assign To',labels.filter(x=>x!=='Assign To'));
-  const telArea=getFieldValue(text,'Telephone',labels.filter(x=>x!=='Telephone'))||String(text.split(/Assign To/i)[1]||'');
+  const title=getFieldValue(text,'Title',nextFor('Title'));
+  const zone=detectZoneFromText(text,title);
+  const name=getFieldValue(text,'Assign To',nextFor('Assign To'));
+  const telArea=getFieldValue(text,'Telephone',nextFor('Telephone'))||String(text.split(/Assign To/i)[1]||'');
   const tel=(telArea.match(/0[689]\d{8}/)||[''])[0];
-  const created=getFieldValue(text,'Assign Date',labels.filter(x=>x!=='Assign Date'));
-  const finish=getFieldValue(text,'To be Finish before',labels.filter(x=>x!=='To be Finish before'));
-  const priority=getFieldValue(text,'Priority',labels.filter(x=>x!=='Priority'));
-  const subsystem=getFieldValue(text,'Subsystem',labels.filter(x=>x!=='Subsystem'));
-  const problemType=getFieldValue(text,'Problem Type',labels.filter(x=>x!=='Problem Type'));
-  const problemService=getFieldValue(text,'Problem Service',labels.filter(x=>x!=='Problem Service'));
-  const assignBy=getFieldValue(text,'Assign by',labels.filter(x=>x!=='Assign by'));
+  const created=getFieldValue(text,'Assign Date',nextFor('Assign Date'));
+  const finish=getFieldValue(text,'To be Finish before',nextFor('To be Finish before'));
+  const priority=getFieldValue(text,'Priority',nextFor('Priority'));
+  const subsystem=getFieldValue(text,'Subsystem',nextFor('Subsystem'));
+  const problemType=getFieldValue(text,'Problem Type',nextFor('Problem Type'));
+  const problemService=getFieldValue(text,'Problem Service',nextFor('Problem Service'));
+  const assignBy=getFieldValue(text,'Assign by',nextFor('Assign by'));
   edsReport.value=`📋 Update
-Zone : [ระบุ UBN/KKN]
+Zone : [${zone}]
 JOB : ${job}
 Title : ${title}
-━━━━━━━━━━━━━━━━━━
+_______________________________
 Assign To : ${name}
 Tel. : ${tel}
-━━━━━━━━━━━━━━━━━━
+_______________________________
 :: Priority : ${priority}
 :: Subsystem : ${subsystem}
 :: Problem Type : ${problemType}
@@ -74,11 +94,11 @@ Tel. : ${tel}
 :: Created : ${created}
 :: Finish : ${finish}
 :: Assign By : ${assignBy}
-━━━━━━━━━━━━━━━━━━
+_______________________________
 :: Accept(Time) : [ระบุเวลา]
 :: Depart(Time) : [ระบุเวลา]
 :: เดินทาง : [ระบุระยะทาง] km.
-━━━━━━━━━━━━━━━━━━
+_______________________________
 :: On Site : [ระบุเวลา]
 :: (เจอแผล) : [ระบุ]
 :: สาเหตุเสีย : [ระบุ]
