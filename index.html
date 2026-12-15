@@ -95,7 +95,19 @@ Machine Bolt 5/8" x 12" =
 Patch cord =
 Pigtail =
 Connector =`}catch(e){console.error(e);alert('เกิดข้อผิดพลาด: '+e.message)}finally{hideLoading()}}
-function parseText(){const t=document.getElementById('rawText').value,labels=['Title','JB ID','Priority','Assign To','Telephone','Assign Date','To be Finish before','Affected Region','Expand Date','Network Group','Subsystem','Problem Type','Configuration Update','Problem Service','Assign by','Create by','Region','To be Initiate at','Inter Region'],v=l=>field(t,l,labels.filter(x=>x!==l)),title=v('Title'),job=(t.match(/JB\d{2}-\d+/i)||[''])[0],name=v('Assign To'),tel=((v('Telephone')||t.split(/Assign To/i)[1]||'').match(/0[689]\d{8}/)||[''])[0],zone=/อุดรธานี|\bUDN\b/i.test(title)?'UDN':'ระบุ UBN/KKN';document.getElementById('edsReport').value=`📋 Update
+function extractEDSTelephone(text){
+  const source=String(text||'');
+  const candidates=[];
+  const telephonePattern=/Telephone\s*:\s*([^\r\n]*)/gi;
+  for(const match of source.matchAll(telephonePattern)){
+    const phones=match[1].match(/0[689]\d{8}/g)||[];
+    candidates.push(...phones);
+  }
+  if(candidates.length)return candidates[candidates.length-1];
+  const assignSection=source.split(/Assign To\s*:/i)[1]||'';
+  return (assignSection.match(/0[689]\d{8}/)||[''])[0];
+}
+function parseText(){const t=document.getElementById('rawText').value,labels=['Title','JB ID','Priority','Assign To','Telephone','Assign Date','To be Finish before','Affected Region','Expand Date','Network Group','Subsystem','Problem Type','Configuration Update','Problem Service','Assign by','Create by','Region','To be Initiate at','Inter Region'],v=l=>field(t,l,labels.filter(x=>x!==l)),title=v('Title'),job=(t.match(/JB\d{2}-\d+/i)||[''])[0],name=v('Assign To'),tel=extractEDSTelephone(t),zone=/อุดรธานี|\bUDN\b/i.test(title)?'UDN':/NONG\s*KHAI|หนองคาย|\bNKI\b/i.test(title)?'NKI':'ระบุ UBN/KKN';document.getElementById('edsReport').value=`📋 Update
 Zone : [${zone}]
 JOB : ${job}
 Title : ${title}
@@ -119,5 +131,7 @@ _______________________________
 :: (เจอแผล) : [ระบุ]
 :: สาเหตุเสีย : [ระบุ]
 :: Done : [ระบุ]`}
+function copyEDSReport(){return copyReport('edsReport')}
+function copyOSPReport(){return copyReport('ospReport')}
 async function copyReport(id){const el=document.getElementById(id);try{await navigator.clipboard.writeText(el.value);alert('✅ คัดลอกรายงานแล้ว')}catch{el.select();if(document.execCommand('copy'))alert('✅ คัดลอกรายงานแล้ว');else alert('ไม่สามารถคัดลอกได้')}}function clearOSP(){document.getElementById('teamSelect').selectedIndex=0;document.getElementById('ospText').value='';document.getElementById('ospReport').value=''}function clearEDS(){document.getElementById('rawText').value='';document.getElementById('edsReport').value=''}
 </script></body></html>
