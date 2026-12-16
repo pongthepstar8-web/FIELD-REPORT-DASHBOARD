@@ -30,7 +30,7 @@
 <div class="footer">NQM CONTROL CENTER</div><div id="loadingOverlay" class="loading-overlay"><div class="loading-card"><div class="loading-spinner"></div><strong>กำลังแปลงข้อมูล...</strong><p id="loadingMessage">กำลังค้นหาพิกัด SITE</p></div></div>
 <script>
 const SITE_API_URL='https://script.google.com/macros/s/AKfycbyKED88K86X4eu2ycnl1ib0VY74iheDAWInvrRrQU7zarDu2fB_zNKTaW_TN6DGvAkxzw/exec';
-function checkFactoryAuth(){let auth;try{auth=JSON.parse(localStorage.getItem('factoryAuth'))}catch{auth=null}if(!auth||!Number.isFinite(Number(auth.loginTime))||Date.now()-Number(auth.loginTime)>28800000){location.replace('https://pongthepstar8-web.github.io/tool-launcher/');return false}return true}checkFactoryAuth();
+function checkFactoryAuth(){let auth;try{auth=JSON.parse(localStorage.getItem('factoryAuth'))}catch{auth=null}if(!auth||!Number.isFinite(Number(auth.loginTime))||Date.now()-Number(auth.loginTime)>28800000){location.replace('https://pongthepstar8-web.github.io/tool-launcher/');return false}return true}//checkFactoryAuth();
 function showPage(id,btn){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));btn.classList.add('active')}
 function showLoading(message){document.getElementById('loadingMessage').textContent=message;document.getElementById('loadingOverlay').classList.add('show')}
 function hideLoading(){document.getElementById('loadingOverlay').classList.remove('show')}
